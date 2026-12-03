@@ -720,8 +720,8 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 // registration (once per student)
 const normPhone=p=>{let d=String(p).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');if(/^9665\d{8}$/.test(d))d='0'+d.slice(3);if(/^5\d{8}$/.test(d))d='0'+d;return d};
 function openReg(why){if(!useSB||st.tok)return;ev('regp:'+(why||'x'));
-  $('regT').textContent=why==='rank'?'ادخل الترتيب':st.xp>0?`عندك ${st.xp} كوينز، احفظها!`:'احفظ كوينزك';
-  $('regD').textContent=why==='rank'?'سجّل اسمك مرة وحدة، ويطلع اسمك مع الطلاب في الترتيب.':'سجّل مرة وحدة بس، وكوينزك تنحفظ ويطلع اسمك في الترتيب. التسجيل اختياري.';
+  $('regT').textContent=why==='start'?'هلا فيك في موجزي 👋':why==='rank'?'ادخل الترتيب':st.xp>0?`عندك ${st.xp} كوينز، احفظها!`:'احفظ كوينزك';
+  $('regD').textContent=why==='start'?'سجّل اسمك ورقمك مرة وحدة بس، وتنحفظ كوينزك ويطلع اسمك في الترتيب مع الطلاب. مجاني بالكامل.':why==='rank'?'سجّل اسمك مرة وحدة، ويطلع اسمك مع الطلاب في الترتيب.':'سجّل مرة وحدة بس، وكوينزك تنحفظ ويطلع اسمك في الترتيب. التسجيل اختياري.';
   $('reg').classList.add('on');if(st.nick&&!$('regN').value)$('regN').value=st.nick;setTimeout(()=>$('regN').focus(),50)}
 function closeReg(){$('reg').classList.remove('on')}
 // ask to register only after the student has tried the app: after 5 answers, then 20, then every 40
@@ -738,7 +738,7 @@ $('regF').onsubmit=async e=>{e.preventDefault();const n=$('regN').value.trim().r
     closeReg();toast(r.back?'رجعنا لك حسابك، هلا فيك '+r.name:'انحفظت كوينزك، هلا '+r.name+'!');drawHome();queueSync();if(curV==='rank')drawRank()}
   catch(err){E.textContent=/PHONE_TAKEN/.test(err.code)?'الرقم مسجّل باسم ثاني. لو هو حسابك اكتب نفس الاسم اللي سجّلت فيه.':/BAD_PHONE/.test(err.code)?'رقم الجوال غير صحيح.':/BAD_NAME/.test(err.code)?'الاسم لازم يكون من 2 إلى 20 حرف.':'ما قدرت أوصل للسيرفر، تأكد من النت وجرّب مرة ثانية.'}
   b.disabled=false;b.textContent='سجّل واحفظ كوينزي'};
-if(!inClaude&&location.protocol.startsWith('http'))fetch('/api/ping',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(j=>{if(!j||!j.ok)return;useSB=true;if(st.tok)queueSync();if(curV==='rank')drawRank()}).catch(()=>{});
+if(!inClaude&&location.protocol.startsWith('http'))fetch('/api/ping',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(j=>{if(!j||!j.ok)return;useSB=true;if(st.tok)queueSync();else setTimeout(()=>{if(!st.tok&&!$('reg').classList.contains('on'))openReg('start')},document.documentElement.classList.contains('splash-on')?1900:300);if(curV==='rank')drawRank()}).catch(()=>{});
 if(inClaude){Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u])=>{db=d;U=u;if(!d||!u)return;me=await u.id();
   try{const c=await u.can('data.write');if(c===false)canWrite=false}catch(e){}
   if(me){try{const mine=await db.doc('lb/'+me).get();if(mine.exists){const m=mine.data();if((Number(m.coins)||0)>st.xp){st.xp=Number(m.coins)||0;save();drawHome()}if(m.nick&&!st.nick){st.nick=String(m.nick);save()}}}catch(e){}
