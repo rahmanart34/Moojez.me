@@ -38,7 +38,7 @@ h2{font-size:19px;margin:28px 0 10px}
 .bar small{color:var(--mute);font-weight:500}
 .empty{color:var(--mute);font-size:14px}
 .tabs{display:flex;gap:8px;margin:6px 0 4px}.tabs button[aria-pressed=false]{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-</style>
+.note{color:var(--mute);font-size:13.5px;margin:8px 0}</style>
 </head>
 <body>
 <main>
@@ -93,6 +93,7 @@ function dash(S){const sum={},perDay={};S.events.forEach(e=>{sum[e.k]=(sum[e.k]|
    <div><b>${N(vmap[S.today])}</b><span>زوار اليوم</span></div><div><b>${N(S.uniq7)}</b><span>زوار آخر 7 أيام</span></div>
    <div><b>${N(S.uniq30)}</b><span>زوار آخر 30 يوم</span></div><div><b>${N(sum.visit)}</b><span>زيارات (جلسات) 30 يوم</span></div>
    <div><b>${N(ans)}</b><span>إجابات 30 يوم${ans?` · صح ${Math.round(okc/ans*100)}%`:''}</span></div><div><b>${N(P.length)}</b><span>طالب مسجّل</span></div></div>
+   ${sesBox(S.ses,S.today)}
    <h2>الزوار يومياً (آخر 30 يوم)</h2><div class="chart">${svg}</div>
    <div class="grid2" style="margin-top:14px">
     <div class="box"><h3>وش يجربون أكثر</h3><p>كم مرة بدأوا جولة في كل قسم، وكم منها كمّلوها للنهاية.</p>${bars(rounds)}</div>
@@ -101,6 +102,27 @@ function dash(S){const sum={},perDay={};S.events.forEach(e=>{sum[e.k]=(sum[e.k]|
     <div class="box"><h3>من وين يجون</h3><p>الرابط اللي جابهم للموقع. اللي من واتساب وسناب يطلع غالباً «مباشر».</p>${bars(refL)}</div>
     <div class="box"><h3>الأجهزة والتسجيل</h3>${bars([['جوال',m],['كمبيوتر',d]])}${bars([['شافوا طلب التسجيل',rp],['سجّلوا فعلاً',rn,rp?Math.round(rn/rp*100)+'%':'']])}${bars([['بدأوا اختبار محاكي',tests],['كمّلوه',sum.tend||0]])}</div>
    </div>`}
+function dur(s){s=Math.round(s||0);if(s<60)return s+' ث';const m=Math.floor(s/60),r=s%60;if(m<60)return m+' د'+(r?' '+r+' ث':'');const h=Math.floor(m/60);return h+' س '+(m%60)+' د'}
+function sesBox(x,td){if(!x)return '';
+  const B=(arr,names)=>{const o=names.map(()=>0);(arr||[]).forEach(r=>o[r.b]=r.n);return names.map((n,i)=>[n,o[i]])};
+  const tot=(x.buckets||[]).reduce((a,r)=>a+r.n,0);
+  const db=B(x.buckets,['أقل من 30 ثانية','من 30 ثانية لدقيقتين','من 2 إلى 5 دقائق','من 5 إلى 15 دقيقة','أكثر من 15 دقيقة']).map(([n,v])=>[n,v,tot?Math.round(v/tot*100)+'%':'']);
+  const vp=B(x.visits,['دخل مرة وحدة','دخل مرتين','من 3 إلى 5 مرات','أكثر من 5 مرات']);
+  const dp=B(x.dayVisits,['يوم واحد بس','يومين','من 3 إلى 5 أيام','أكثر من 5 أيام']);
+  const today=(x.days||[]).find(r=>r.day===td);
+  if(!x.n)return `<h2>مدة البقاء والرجوع للموقع</h2><p class="note">بدأنا نقيس مدة الجلسات من اليوم، والأرقام بتطلع هنا أول ما يدخل الطلاب.</p>`;
+  return `<h2>مدة البقاء والرجوع للموقع</h2>
+   <div class="kpi">
+    <div><b>${dur(x.avg)}</b><span>متوسط مدة الجلسة (30 يوم)</span></div>
+    <div><b>${today?dur(today.avg):'—'}</b><span>متوسط المدة اليوم</span></div>
+    <div><b>${N(x.n)}</b><span>جلسات 30 يوم</span></div>
+    <div><b>${dur(x.tot)}</b><span>مجموع وقت الطلاب في الموقع</span></div>
+    <div><b>${N(x.back)}</b><span>رجعوا أكثر من مرة${x.people?' · '+Math.round(x.back/x.people*100)+'%':''}</span></div>
+    <div><b>${x.perPerson||0}</b><span>متوسط مرات الدخول للشخص</span></div></div>
+   <div class="grid2" style="margin-top:14px">
+    <div class="box"><h3>كم يجلسون في كل دخلة</h3><p>الوقت اللي الموقع مفتوح قدامهم فعلاً، وما ينحسب الوقت لو قفلوا الشاشة أو راحوا لتطبيق ثاني.</p>${bars(db)}</div>
+    <div class="box"><h3>كم مرة دخلوا</h3><p>كل جهاز ينحسب شخص. الدخلة الجديدة تبدأ إذا فتحوا الموقع من جديد أو غابوا عنه أكثر من نص ساعة.</p>${bars(vp)}<p style="margin-top:10px">وكم يوم مختلف رجعوا فيه (من أول ما فتحنا الموقع):</p>${bars(dp)}</div>
+   </div>${x.since?`<p class="note">قياس المدة بدأ من ${x.since}.</p>`:''}`}
 async function loadStats(code){try{const r=await fetch('/api/stats',{headers:{'x-admin-code':code},cache:'no-store'});const j=await r.json();if(!r.ok)throw 0;dash(j)}catch(e){$('dash').innerHTML='<p class="err">ما قدرت أحمّل الإحصاءات.</p>'}}
 $('csv').onclick=()=>{const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
   const lines=[['الترتيب','الاسم','الجوال','الكوينز','تاريخ التسجيل','آخر نشاط'],...P.map((p,i)=>[i+1,p.name,p.phone,p.coins,dt(p.created),dt(p.updated)])].map(r=>r.map(cell).join(','));

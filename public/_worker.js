@@ -9,6 +9,9 @@ function init(env) {
     env.DB.prepare("CREATE INDEX IF NOT EXISTS players_coins ON players (coins DESC, updated ASC)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS ev (day TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, k))"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS vis (day TEXT NOT NULL, v TEXT NOT NULL, PRIMARY KEY (day, v))"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS ses (id TEXT PRIMARY KEY, v TEXT NOT NULL, day TEXT NOT NULL, start INTEGER NOT NULL, last INTEGER NOT NULL, secs INTEGER NOT NULL DEFAULT 0)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS ses_day ON ses (day)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS ses_v ON ses (v)"),
   ]).catch((e) => { ready = null; throw e; });
   return ready;
 }
@@ -72,7 +75,19 @@ async function api(request, env, url) {
       env.DB.prepare("SELECT COUNT(DISTINCT v) AS n FROM vis"),
     ]);
     const u7 = await env.DB.prepare("SELECT COUNT(DISTINCT v) AS n FROM vis WHERE day >= ?").bind(day(Date.now(), 6)).first();
-    return J({ ok: true, today: day(), visitors: vd.results, events: ed.results, uniq30: tot.results[0].n, uniq7: u7.n, uniqAll: all.results[0].n });
+    // مدة الجلسات وتكرار الدخول (الجلسة اللي أقل من 3 ثواني ما تنحسب)
+    const [sa, sd, sb, rv, rb, dv] = await env.DB.batch([
+      env.DB.prepare("SELECT COUNT(*) AS n, AVG(secs) AS avg, SUM(secs) AS tot FROM ses WHERE day >= ? AND secs >= 3").bind(from),
+      env.DB.prepare("SELECT day, COUNT(*) AS n, AVG(secs) AS avg FROM ses WHERE day >= ? AND secs >= 3 GROUP BY day").bind(from),
+      env.DB.prepare("SELECT CASE WHEN secs < 30 THEN 0 WHEN secs < 120 THEN 1 WHEN secs < 300 THEN 2 WHEN secs < 900 THEN 3 ELSE 4 END AS b, COUNT(*) AS n FROM ses WHERE day >= ? AND secs >= 3 GROUP BY b").bind(from),
+      env.DB.prepare("SELECT COUNT(*) AS people, SUM(CASE WHEN c >= 2 THEN 1 ELSE 0 END) AS back, AVG(c) AS avg FROM (SELECT v, COUNT(*) AS c FROM ses WHERE secs >= 3 GROUP BY v)"),
+      env.DB.prepare("SELECT CASE WHEN c = 1 THEN 0 WHEN c = 2 THEN 1 WHEN c <= 5 THEN 2 ELSE 3 END AS b, COUNT(*) AS n FROM (SELECT v, COUNT(*) AS c FROM ses WHERE secs >= 3 GROUP BY v) GROUP BY b"),
+      env.DB.prepare("SELECT CASE WHEN c = 1 THEN 0 WHEN c = 2 THEN 1 WHEN c <= 5 THEN 2 ELSE 3 END AS b, COUNT(*) AS n FROM (SELECT v, COUNT(*) AS c FROM vis GROUP BY v) GROUP BY b"),
+    ]);
+    const s0 = sa.results[0] || {}, r0 = rv.results[0] || {};
+    const since = await env.DB.prepare("SELECT MIN(day) AS d FROM ses").first();
+    return J({ ok: true, today: day(), visitors: vd.results, events: ed.results, uniq30: tot.results[0].n, uniq7: u7.n, uniqAll: all.results[0].n,
+      ses: { n: s0.n || 0, avg: Math.round(s0.avg || 0), tot: s0.tot || 0, days: sd.results, buckets: sb.results, people: r0.people || 0, back: r0.back || 0, perPerson: Number((r0.avg || 0).toFixed(2)), visits: rb.results, dayVisits: dv.results, since: since && since.d } });
   }
 
   if (m !== "POST") return J({ error: "not_found" }, 404);
@@ -88,6 +103,11 @@ async function api(request, env, url) {
     const d = day(), cnt = {};
     ks.forEach((k) => (cnt[k] = Math.min(60, (cnt[k] || 0) + 1)));
     const st = [env.DB.prepare("INSERT OR IGNORE INTO vis (day, v) VALUES (?, ?)").bind(d, v)];
+    const s = clip(b.s, 40), t = Math.floor(Number(b.t));
+    if (/^[a-z0-9-]{8,40}$/.test(s) && t >= 0) {
+      const now = Date.now(), secs = Math.min(4 * 3600, t);
+      st.push(env.DB.prepare("INSERT INTO ses (id, v, day, start, last, secs) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET last = excluded.last, secs = MAX(ses.secs, excluded.secs) WHERE ses.v = excluded.v").bind(s, v, d, now, now, secs));
+    }
     for (const [k, n] of Object.entries(cnt)) st.push(env.DB.prepare("INSERT INTO ev (day, k, n) VALUES (?, ?, ?) ON CONFLICT (day, k) DO UPDATE SET n = n + excluded.n").bind(d, k, n));
     await env.DB.batch(st);
     return J({ ok: true });

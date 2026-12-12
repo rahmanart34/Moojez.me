@@ -678,7 +678,15 @@ let useSB=false;const inClaude=!!(window.claude&&claude.use);
 // usage counter (anonymous): a random device id + event names, sent in batches to /api/ev
 const EVQ=[];let evId='';try{evId=localStorage.getItem('mz-vid')||'';if(!evId){evId=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).toLowerCase();localStorage.setItem('mz-vid',evId)}}catch(e){}
 function ev(k){if(inClaude||!evId||!location.protocol.startsWith('http'))return;EVQ.push(String(k).slice(0,48));if(EVQ.length>=30)evFlush()}
-function evFlush(beacon){if(!EVQ.length||!evId)return;const body=JSON.stringify({v:evId,e:EVQ.splice(0,40)});
+// مدة الجلسة: نحسب الوقت اللي الصفحة فيه ظاهرة بس، وإذا غاب أكثر من 30 دقيقة تبدأ جلسة جديدة
+const SID=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).toLowerCase();
+let evS='',evAct=0,evOn=document.visibilityState==='visible'?Date.now():0,evHid=0,evSent=-1;
+try{evS=sessionStorage.getItem('mz-sid')||'';evAct=+sessionStorage.getItem('mz-sact')||0}catch(e){}
+if(!evS){evS=SID();evAct=0}
+function evT(){return Math.round((evAct+(evOn?Date.now()-evOn:0))/1000)}
+function evSave(){try{sessionStorage.setItem('mz-sid',evS);sessionStorage.setItem('mz-sact',String(evAct+(evOn?Date.now()-evOn:0)))}catch(e){}}
+document.addEventListener('visibilitychange',()=>{const now=Date.now();if(document.visibilityState==='hidden'){if(evOn){evAct+=now-evOn;evOn=0}evHid=now;evSave()}else{if(evHid&&now-evHid>30*60*1000){evFlush();evS=SID();evAct=0;evSent=-1}evOn=now}});
+function evFlush(beacon){if(!evId||inClaude||!location.protocol.startsWith('http'))return;const t=evT();if(!EVQ.length&&t===evSent)return;evSent=t;evSave();const body=JSON.stringify({v:evId,s:evS,t,e:EVQ.splice(0,40)});
   try{if(beacon&&navigator.sendBeacon){navigator.sendBeacon('/api/ev',new Blob([body],{type:'application/json'}));return}}catch(e){}
   fetch('/api/ev',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true}).catch(()=>{})}
 setInterval(()=>evFlush(),15000);addEventListener('pagehide',()=>evFlush(true));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')evFlush(true)});
