@@ -418,6 +418,10 @@ html::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;ba
 @media(max-width:300px){.tiles{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:380px){.goal{grid-template-columns:1fr;justify-items:center;text-align:center}.tile .disp{font-size:24px}}
 </style>
+<!-- moojez-games-v1 -->
+<link rel="stylesheet" href="./moojez-games/games.css">
+<script src="./moojez-games/oasis.js"></script>
+<script src="./moojez-games/games.js"></script>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><svg class="logo" viewBox="236 236 780 350" role="img" aria-label="موجزي"><polygon class="st st-red" points="933.8,279.9 947.1,326.4 995.1,332.3 954.9,359.3 964.1,406.8 926.0,377.0 883.7,400.3 900.3,354.9 865.0,321.9 913.3,323.6" fill="#FF4D6D" stroke="#171a3a" stroke-width="5" stroke-linejoin="round"/><polygon class="st st-blue" points="838.3,247.2 865.4,319.4 942.5,322.7 882.2,370.8 903.0,445.1 838.5,402.6 774.3,445.3 794.8,371.0 734.3,323.0 811.4,319.5" fill="#5B8CFF" stroke="#171a3a" stroke-width="5" stroke-linejoin="round"/><polygon class="st st-yellow" points="793.6,279.4 833.7,374.3 936.8,374.4 859.0,441.9 890.7,540.0 802.4,486.8 719.0,547.3 742.2,446.9 658.9,386.2 761.6,377.4" fill="#FFD23F" stroke="#171a3a" stroke-width="5" stroke-linejoin="round"/><g class="wm"><path d="M 339.4 421.9 C 339.4 415.2 349.3 402.1 366.0 402.1 C 377.8 402.1 384.2 408.7 388.0 413.1 L 408.6 399.1 C 405.1 390.1 397.2 369.0 371.7 369.0 C 342.6 369.0 316.6 396.9 316.6 428.6 C 316.6 446.3 324.7 456.1 344.1 459.8 L 381.7 466.9 C 372.8 476.5 348.5 484.6 319.2 484.6 C 296.2 484.6 276.3 479.5 276.3 452.6 C 276.3 443.9 277.1 436.8 280.1 425.4 L 256.5 421.5 C 251.0 439.6 250.0 453.9 250.0 462.0 C 250.0 505.2 279.1 521.9 317.0 521.9 C 358.7 521.9 405.1 501.7 405.1 461.6 C 405.1 446.3 398.4 437.8 369.9 432.7 L 351.8 429.4 C 344.3 428.0 339.4 425.4 339.4 421.9 Z M 301.7 573.6 L 317.0 558.1 L 332.2 573.6 L 350.8 554.8 L 332.2 536.3 L 317.0 551.6 L 301.7 536.3 L 283.2 554.8 Z M 301.7 573.6M 473.5 487.7 C 480.0 487.7 483.5 484.2 483.5 477.7 L 483.5 449.2 L 481.1 449.2 C 470.7 449.2 464.2 446.7 457.9 424.3 L 453.8 409.7 L 426.9 416.6 C 434.4 442.7 439.5 458.9 439.5 473.4 C 439.5 493.4 430.0 506.0 400.4 506.0 C 397.6 506.0 394.7 506.0 391.9 505.8 L 391.9 538.1 C 397.0 538.8 402.1 539.2 406.6 539.2 C 445.2 539.2 460.9 515.1 464.0 484.8 C 466.6 486.6 469.9 487.7 473.5 487.7 Z M 440.8 393.4 L 462.1 371.8 L 440.8 350.4 L 419.4 371.8 Z M 440.8 393.4M 518.3 421.5 C 526.9 421.5 536.0 427.4 546.8 433.9 C 526.5 444.3 508.5 449.2 483.7 449.2 C 477.2 449.2 473.7 452.6 473.7 459.2 L 473.7 487.7 C 531.6 487.7 538.5 450.2 588.8 450.2 L 607.7 450.2 L 607.7 422.9 L 598.9 422.9 C 563.3 422.9 549.9 387.9 517.9 387.9 C 494.1 387.9 484.5 407.4 479.8 420.1 L 501.2 432.5 C 504.9 427.6 509.6 421.5 518.3 421.5 Z M 528.7 545.1 L 550.1 523.5 L 528.7 502.1 L 507.3 523.5 Z M 528.7 545.1M 628.5 546.1 C 680.6 546.1 700.7 517.2 706.8 487.7 L 713.8 487.7 C 720.3 487.7 723.7 484.2 723.7 477.7 L 723.7 449.2 L 708.5 449.2 C 704.4 415.8 685.9 396.0 659.8 396.0 C 635.4 396.0 615.2 413.6 615.2 445.7 C 615.2 474.4 631.3 487.7 648.8 487.7 L 680.4 487.7 C 673.4 501.7 657.6 512.5 625.6 512.5 L 618.1 512.5 L 618.1 546.1 Z M 637.6 440.2 C 637.6 433.9 646.4 429.6 654.9 429.6 C 665.1 429.6 676.3 435.7 681.8 449.2 L 656.8 449.2 C 647.4 449.2 637.6 446.9 637.6 440.2 Z M 637.6 440.2M 714.0 487.7 C 730.2 487.7 738.2 478.9 742.5 471.8 L 743.7 469.7 C 756.1 481.1 769.7 487.7 786.0 487.7 C 812.1 487.7 830.0 470.3 830.0 441.4 C 830.0 410.7 809.8 393.6 788.1 393.6 C 771.0 393.6 752.8 404.4 742.9 427.6 L 739.4 435.7 C 734.3 447.8 730.4 449.2 723.9 449.2 L 723.7 449.2 C 717.4 449.2 714.0 452.6 714.0 458.9 Z M 785.8 427.2 C 796.4 427.2 805.6 432.9 805.6 441.4 C 805.6 449.4 797.6 453.0 785.4 453.0 C 775.2 453.0 767.3 450.6 759.2 446.1 C 764.4 432.5 775.8 427.2 785.8 427.2 Z M 785.8 427.2" fill="currentColor" stroke="var(--bg)" stroke-width="9" paint-order="stroke" stroke-linejoin="round"/></g></svg></div>
@@ -907,7 +911,7 @@ function gPool(w){if(w[0]==='q')return tri(qIds(q=>q.s===w&&gOk(q)));return uniq
 function gUI(on){document.body.classList.toggle('inround',!!on)}
 function gTop(t,extra){return `<div class="gtop"><button class="x" id="gQuit" aria-label="رجوع للخريطة"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><span class="ttlx">${t}</span>${extra||''}<button class="x gsnd" id="gSnd" aria-label="${st.snd===0?'شغّل الصوت':'اكتم الصوت'}" aria-pressed="${st.snd!==0}">${SNDI(st.snd!==0)}</button></div>`}
 function gBind(){const x=$('gQuit');if(x)x.onclick=()=>{gStop();drawGMap()};const sb=$('gSnd');if(sb)sb.onclick=()=>{st.snd=st.snd===0?1:0;save();sb.innerHTML=SNDI(st.snd!==0);sb.setAttribute('aria-pressed',st.snd!==0);sb.setAttribute('aria-label',st.snd===0?'شغّل الصوت':'اكتم الصوت');if(st.snd)SFX.play('ok')}}
-function gStop(){if(G){G.dead=true;cancelAnimationFrame(G.raf);clearInterval(G.iv);clearTimeout(G.to);clearTimeout(G.to2)}gUI(false)}
+function gStop(){if(G){if(G.mzStop)G.mzStop();G.dead=true;cancelAnimationFrame(G.raf);clearInterval(G.iv);clearTimeout(G.to);clearTimeout(G.to2)}gUI(false)}
 // شريط النتيجة فوق اللعبة: أخضر للصح، وأحمر للغلط مع الإجابة الصحيحة
 function gFb(ok,t,sub){const old=$('gbody').querySelector('.gfb');if(old)old.remove();const d=document.createElement('div');d.className='gfb '+(ok?'y':'n');d.setAttribute('role','status');
   d.innerHTML=`<span class="gfi">${ok?'✓':'✗'}</span><span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>`;const host=$('gbody').querySelector('.gsky,.gstatic,.tfwrap,.opts');(host||$('gbody')).before(d)}
@@ -926,6 +930,7 @@ function drawGMap(){gStop();G=null;const w=gW,S=gStars(w),cur=S.findIndex(s=>!s)
      return `<button class="gnode${boss?' boss':''}${lock?' lock':''}${i===cur&&!lock?' cur':''}" data-i="${i}" style="position:absolute;left:${X[i]}%;top:${i*H+48}px;transform:translate(-50%,-${boss?44:36}px)" ${lock?'aria-disabled="true"':''} aria-label="المرحلة ${i+1}: ${GN[t]}${lock?' (مقفلة)':''}">
       <span class="gc">${lock?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>':boss?MON('#ff5c9e',t==='K').replace('<svg','<svg style="width:'+(t==='K'?64:54)+'px;height:auto"'):GIC[t]}</span>
       <span class="gl">${i+1}. ${GN[t]}</span><span class="gs">${[0,1,2].map(k=>STAR(k<S[i])).join('')}</span></button>`}).join('')}</div>`;
+  mzSkinMap();
   $('gBack').onclick=()=>show('start');
   $('gbody').querySelectorAll('.gworlds button').forEach(b=>b.onclick=()=>{gW=st.gmw=b.dataset.w;save();drawGMap()});
   $('gbody').querySelectorAll('.gnode').forEach(b=>b.onclick=()=>{if(b.classList.contains('lock'))return toast('خلّص المرحلة اللي قبلها بنجمة وحدة على الأقل');gIntro(+b.dataset.i)});
@@ -933,11 +938,71 @@ function drawGMap(){gStop();G=null;const w=gW,S=gStars(w),cur=S.findIndex(s=>!s)
 
 function gIntro(s){const t=GSEQ[s];if(!(gW[0]==='q'?Object.keys(QB).length:B.length))return toast('الأسئلة لسه تتحمّل…');
   $('gbody').innerHTML=gTop(`المرحلة ${s+1} · ${GW[gW].n}`)+`<div class="gend"><div style="width:110px;margin:0 auto 8px;color:var(--ink)">${t==='k'||t==='K'?MON('#ff5c9e',t==='K'):'<span class="gnode" style="width:auto;margin:0"><span class="gc" style="width:96px;height:96px;--wc:'+GW[gW].c+'">'+GIC[t].replace('<svg','<svg style="width:48px;height:48px"')+'</span></span>'}</div><h2 class="disp">${GN[t]}</h2><p>${GHOW[t]}</p><button class="cta" id="gGo">ابدأ</button></div>`;
+  mzSkinIntro(t);
   gUI(true);gBind();$('gGo').onclick=()=>gStart(s);$('gGo').focus()}
+
+// Runs in the existing game's lexical scope. Keep the site's pool, session and rewards.
+function mzEnhancedStart(){
+  const m=window.MoojezGames, session=G;
+  if(!m||!window.MoojezOasis)return false;
+  if(session.t==='r'){
+    const short=session.ids.filter(id=>gRunOk(Q(id)));
+    session.ids=(short.length>=4?short:session.ids).slice(0,8);
+  }
+  const data=session.ids.map(Q);
+  if(!data.length||!data.every(q=>q&&q.o?.length===4&&Number.isInteger(q.a)&&q.a>=0&&q.a<4))return false;
+  const alive=()=>G===session&&!session.dead;
+  const screen=m.mount($('gbody'),{
+    type:session.t,questions:data,subject:GW[session.w].n,format:fmtT,
+    sound:st.snd!==0,hp:session.hp,timed:mzTimed,
+    onSound(enabled){st.snd=enabled?1:0;save()},
+    onScore({index,ok,choice,hearts,hp}){
+      if(!alive()||index!==session.res.length)return;
+      const id=session.ids[index];
+      session.i=index;session.hp=hp;session.hearts=hearts;
+      if(session.t==='t'){
+        session.res.push(ok);
+        if(ok){session.xp+=5;st.xp+=5;queueSync();save()}else session.wrong.push(id);
+        ev('tf:'+(ok?'ok':'no'));
+      }else gAnswer(id,ok,choice);
+    },
+    onQuit(){if(alive())drawGMap()},
+    onEnd(result){
+      if(!alive())return;
+      session.i=result.answered;session.hearts=result.hearts;session.hp=result.hp;
+      if(!session.res.length)session.res.push(false);
+      gEnd();
+    }
+  });
+  session.mzStop=screen.stop;
+  return true;
+}
+let mzTimed=false;
+const mzArt={r:'go',b:'balloon2',t:'think',k:'guard',K:'king'};
+function mzSkinMap(){
+  const m=window.MoojezGames;if(!m)return;
+  $('gbody').querySelectorAll('.gnode[data-i] .gc').forEach(el=>{
+    const n=mzArt[GSEQ[Number(el.closest('[data-i]').dataset.i)]];
+    if(n)el.innerHTML=m.sprite(n,'mz-map-art');
+  });
+}
+function mzSkinIntro(t){
+  const m=window.MoojezGames;if(!m)return;
+  const el=$('gbody').querySelector('.gend');
+  if(!el||!el.querySelector('p'))return;
+  el.firstElementChild.innerHTML=m.sprite(mzArt[t],'mz-map-hero');
+  el.querySelector('p').textContent=m.help[t];
+  const label=document.createElement('label');
+  label.style.cssText='display:flex;align-items:center;justify-content:center;gap:8px;margin-block:14px;cursor:pointer';
+  label.innerHTML='<input style="width:20px;height:20px;accent-color:#2b3bff" type="checkbox"> تحدّي الوقت';
+  const input=label.firstElementChild;input.checked=mzTimed;input.onchange=()=>mzTimed=input.checked;
+  $('gGo').before(label)
+}
 
 function gStart(s){gStop();const t=GSEQ[s];const ids=gPool(gW);if(ids.length<8)return toast('ما فيه أسئلة كفاية هنا');
   G={w:gW,s,t,ids:ids.slice(0,t==='t'?8:t==='b'?6:t==='r'?30:t==='k'?14:18),i:0,res:[],xp:0,wrong:[],hearts:3,hp:t==='K'?7:5,dead:false};G.hpMax=G.hp;
   ev('game:'+gW+'-'+(s+1));gUI(true);SFX.play('start');window.scrollTo(0,0);
+  if(mzEnhancedStart())return;
   if(t==='b')gBalloon();else if(t==='t')gTF();else if(t==='r')gRun();else gBoss()}
 // ---------- سباق الواحة: جري بين 3 مسارات، نط فوق الصناديق، تزحلق تحت الحبال، وادخل بوابة الإجابة الصح
 const gPlain=t=>String(t).replace(/[⟪⟫]/g,'').replace(/\^\{([^}]*)\}/g,'^$1').replace(/\s+/g,' ').trim();

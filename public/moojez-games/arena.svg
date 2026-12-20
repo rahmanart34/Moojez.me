@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="castle" x2="0" y2="1"><stop stop-color="#282467"/><stop offset="1" stop-color="#171a3a"/></linearGradient>
+ <linearGradient id="gem" x2=".16" y2=".85"><stop stop-color="#b9fffb"/><stop offset=".42" stop-color="#68dcfc"/><stop offset="1" stop-color="#5243c9"/></linearGradient>
+ <g id="spire"><path fill="url(#castle)" d="M0 230V56h-6V35H6v10h8V35h13v10h8V35h12v10h7V35h10v21h-6v174Z"/><path fill="#ffad75" d="M21 113V88q8-17 16 0v25Zm0 50v-26q8-17 16 0v26Z"/></g>
+ <g id="crystal"><path fill="url(#gem)" stroke="#251755" stroke-width="4" d="M0 132L-7 36 18 0l25 37-16 95Z"/><path fill="#efffff" opacity=".6" d="M18 3L11 37 16 124-5 37Z"/><path fill="#5d5cbc" opacity=".66" d="M18 3l5 40-1 83 19-88Z"/></g>
+ <path id="spark" d="M0-12Q2-1 10 0 2 1 0 12-2 1-10 0-2-1 0-12" fill="#fff6bc"/>
+</defs>
+<circle cx="120" cy="96" r="75" fill="#ede4ff" opacity=".075"/><circle cx="120" cy="96" r="57" fill="#ede4ff" opacity=".12"/>
+<path d="M142 61a43 43 0 1 0 19 63 41 41 0 0 1-19-63" fill="#fff5cd"/>
+<use href="#spark" x="164" y="72"/><use href="#spark" x="314" y="179"/><use href="#spark" x="534" y="80"/><use href="#spark" x="77" y="225"/>
+<path d="M0 275 81 184 111 214 165 171 236 266 309 239 330 249 428 168 555 199 600 100V490H0Z" fill="#8679f9" opacity=".27"/>
+<g opacity=".65"><use href="#spire" x="-32" y="139"/><use href="#spire" x="42" y="238"/><use href="#spire" x="528" y="161"/><use href="#spire" x="481" y="227"/><path fill="#221955" d="M0 307 85 300 171 344 240 322 343 341 483 310 587 240 600 280V533H0Z"/></g>
+<path d="M0 388Q278 338 600 383V560H0Z" fill="#483997"/><path d="M0 418Q278 372 600 411V560H0Z" fill="#6354bd"/>
+<path stroke="#2e2983" stroke-width="3" fill="none" opacity=".5" d="M0 481Q278 428 600 466M0 554Q278 484 600 533M0 559 194 394M130 560 245 394M250 560 290 394M394 560 338 394M546 560 381 394M600 486 451 400"/>
+<g stroke="#201854" stroke-width="4"><path fill="#302471" d="M303 349h261v27a130 23 0 0 1-261 0Z"/><ellipse fill="#8974ed" cx="434" cy="349" rx="131" ry="26"/><ellipse fill="#40357f" cx="131" cy="504" rx="117" ry="19"/></g>
+<ellipse cx="434" cy="349" rx="112" ry="18" fill="none" stroke="#ffcd74" stroke-width="3"/>
+<use href="#crystal" transform="translate(563 248) rotate(7)"/><use href="#crystal" transform="translate(545 315) scale(.72) rotate(-21)"/><use href="#crystal" transform="translate(-15 309) rotate(-4)"/>
+<use href="#crystal" transform="translate(49 369) scale(.66) rotate(25)"/><use href="#crystal" transform="translate(533 459) rotate(-21)"/><use href="#crystal" transform="translate(560 410) rotate(16)"/>
+</svg>
