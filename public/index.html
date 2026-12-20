@@ -221,6 +221,83 @@ button.pill{cursor:pointer;font:inherit;font-weight:600;color:var(--ink)}
 .track.qud{background:var(--cob);color:#fff;border-color:var(--ink)}
 .track.qud .tr-chips i{color:#fff;border-color:#fff}
 .track.qud .tr-n{background:#fff;color:var(--cob);opacity:1;padding:2px 12px;border-radius:999px}
+/* ---------- game: مغامرة المراحل */
+.track.game{background:var(--chem);color:#171a3a;border-color:var(--ink)}
+.track.game .tr-chips i{color:#171a3a;background:#fff}
+.track.game .tr-n{background:#171a3a;color:var(--chem);opacity:1;padding:2px 12px;border-radius:999px}
+.track.game .gbadge{position:absolute;inset-inline-end:16px;top:16px;background:var(--bad);color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;border:2px solid #171a3a;transform:rotate(-4deg)}
+.gworlds{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.gworlds::-webkit-scrollbar{display:none}
+.gworlds button{flex:none;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);font-weight:700;font-size:15px;cursor:pointer;display:flex;gap:6px;align-items:center;box-shadow:2px 2px 0 var(--sh)}
+.gworlds button[aria-pressed=true]{background:var(--wc);color:#171a3a}
+.gworlds small{font-weight:600;opacity:.75;font-variant-numeric:tabular-nums}
+.gmap{position:relative;margin:6px auto 30px;max-width:420px}
+.gmap svg.road{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gnode{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;margin-bottom:18px;background:none;border:0;cursor:pointer;color:var(--ink);font:inherit}
+.gnode .gc{width:72px;height:72px;border-radius:50%;border:3px solid var(--ink);background:var(--wc);display:grid;place-items:center;box-shadow:0 5px 0 var(--sh);font:800 24px "Readex Pro";color:#171a3a;position:relative}
+.gnode .gc svg{width:34px;height:34px}
+.gnode.boss .gc{width:88px;height:88px;background:var(--bad);color:#fff}
+.gnode.lock{cursor:default}.gnode.lock .gc{background:var(--line);color:var(--mute);box-shadow:0 5px 0 var(--line)}
+.gnode.cur .gc{outline:4px solid var(--cobi);outline-offset:4px}
+.gnode .gl{font-size:13px;font-weight:700;white-space:nowrap}
+.gnode .gs{display:flex;gap:1px;height:16px}.gnode .gs svg{width:16px;height:16px}
+.gnode.cur .gc::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px solid var(--cobi);opacity:0;animation:gPing 1.6s var(--ease-out) infinite}
+@keyframes gPing{0%{opacity:.7;transform:scale(.8)}100%{opacity:0;transform:scale(1.25)}}
+.gnote{color:var(--mute);font-size:14px;text-align:center;margin:2px 0 18px}
+/* play */
+.gtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.gtop .ttlx{flex:1;font-weight:800;font-size:16px}
+.gtop .hearts{display:flex;gap:2px}.gtop .hearts svg{width:24px;height:24px}
+.gbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;border:2px solid var(--ink);margin-bottom:12px}
+.gbar i{display:block;height:100%;background:var(--ok);transform-origin:right;transition:transform .2s linear}
+.gq{background:var(--card);border:2.5px solid var(--ink);border-radius:20px;padding:14px 16px;font-size:18px;font-weight:600;line-height:1.6;box-shadow:4px 4px 0 var(--sh);min-height:92px}
+.gq .gk{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-bottom:4px}
+.gsky{position:relative;height:min(58vh,520px);margin-top:12px;border-radius:20px;border:2.5px solid var(--ink);background:linear-gradient(light-dark(#bfe8ff,#1d2a5c),light-dark(#fff6d8,#141838));overflow:hidden;touch-action:manipulation}
+.balloon{position:absolute;bottom:0;width:46%;min-height:76px;padding:12px 10px 14px;border:2.5px solid #171a3a;border-radius:46% 46% 40% 40%/55% 55% 45% 45%;background:var(--bc);color:#171a3a;font-weight:700;font-size:16px;line-height:1.35;text-align:center;cursor:pointer;display:grid;place-items:center;will-change:transform;box-shadow:inset -8px -10px 0 rgba(0,0,0,.08)}
+.balloon::after{content:"";position:absolute;top:100%;left:50%;width:2px;height:40px;background:#171a3a;opacity:.5}
+.balloon .bl{position:absolute;top:-10px;inset-inline-start:-6px;width:26px;height:26px;border-radius:50%;background:#171a3a;color:#fff;font-size:13px;display:grid;place-items:center}
+.balloon.pop{animation:gPop .28s var(--ease-out) forwards;pointer-events:none}
+.balloon.miss{animation:gShake .35s;background:var(--bad);color:#fff}
+.balloon.good{background:var(--ok)}
+@keyframes gPop{to{transform:var(--t) scale(1.35);opacity:0}}
+@keyframes gShake{0%,100%{translate:0}25%{translate:-8px}75%{translate:8px}}
+.gstatic{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.gstatic .balloon{position:relative;width:auto;bottom:auto}
+.gstatic .balloon::after{display:none}
+/* true/false */
+.tfwrap{position:relative;height:min(52vh,440px);margin-top:12px;display:grid;place-items:center}
+.tfcard{position:absolute;inset:0;background:var(--card);border:3px solid var(--ink);border-radius:24px;box-shadow:5px 5px 0 var(--sh);padding:20px 18px;display:flex;flex-direction:column;justify-content:center;gap:14px;font-size:18px;font-weight:600;line-height:1.6;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.tfcard .ga{border-top:2px dashed var(--line);padding-top:12px;font-size:20px;font-weight:800}
+.tfcard .ga small{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.tfcard .stamp{position:absolute;top:18px;padding:4px 14px;border:3px solid;border-radius:10px;font:800 26px "Readex Pro";opacity:0;transform:rotate(-12deg)}
+.tfcard .stamp.y{inset-inline-start:18px;color:var(--okd)}.tfcard .stamp.n{inset-inline-end:18px;color:var(--badd);transform:rotate(12deg)}
+.tfbtns{display:flex;gap:12px;margin-top:14px}
+.tfbtns button{flex:1;min-height:60px;border-radius:18px;border:2.5px solid var(--ink);font:800 20px "Readex Pro";cursor:pointer;box-shadow:0 4px 0 var(--sh);color:#171a3a}
+.tfbtns .y{background:var(--ok)}.tfbtns .n{background:var(--bad);color:#fff}
+.tfhint{text-align:center;color:var(--mute);font-size:13.5px;margin-top:8px}
+/* boss */
+.arena{display:flex;align-items:center;gap:14px;background:var(--card);border:2.5px solid var(--ink);border-radius:20px;padding:12px;margin-bottom:12px;box-shadow:4px 4px 0 var(--sh)}
+.arena .mon{width:86px;height:86px;flex:none}
+.arena .mon.hit{animation:gHit .4s}
+@keyframes gHit{0%,100%{transform:none;filter:none}20%{transform:translateX(-8px) rotate(-6deg);filter:brightness(2)}50%{transform:translateX(8px) rotate(5deg)}}
+.arena .hp{flex:1}.arena .hp b{display:block;font-size:15px;margin-bottom:6px}
+.arena .hp .gbar{margin:0}.arena .hp .gbar i{background:var(--bad);transition:transform .35s var(--ease-out)}
+.gshake{animation:gShake .35s}
+.dmg{position:absolute;font:800 26px "Readex Pro";color:var(--badd);pointer-events:none;animation:gUp .7s var(--ease-out) forwards}
+@keyframes gUp{to{transform:translateY(-40px);opacity:0}}
+/* end */
+.gend{text-align:center;padding:24px 8px}
+.gend .bigstars{display:flex;justify-content:center;gap:6px;margin:10px 0 16px}
+.gend .bigstars svg{width:64px;height:64px;opacity:.25;transform:scale(.6)}
+.gend .bigstars svg.on{opacity:1;animation:gStar .45s var(--ease-out) both}
+.gend .bigstars svg.on:nth-child(2){animation-delay:.18s}.gend .bigstars svg.on:nth-child(3){animation-delay:.36s}
+@keyframes gStar{0%{transform:scale(.3) rotate(-30deg)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.gend h2{font-size:30px;margin:0}.gend p{color:var(--mute);margin:6px 0 18px}
+.gend .cta{display:block;width:100%;margin-bottom:10px}
+.gend .wrongs{text-align:start;margin:16px 0 0;font-size:15px}
+.gend .wrongs li{margin-bottom:8px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.gnode.cur .gc::after,.balloon.pop,.balloon.miss,.arena .mon.hit,.gshake,.dmg,.gend .bigstars svg.on{animation:none}.balloon.pop{opacity:0}}
+
 .tile.soon{cursor:default;color:#fff}
 .qsh{font-size:17px;margin:22px 0 0}
 .qsecs{margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -339,6 +416,12 @@ html::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;ba
       <span class="tr-chips"><i>الكمي</i><i>اللفظي</i></span>
       <span class="tr-n" id="qudN">تجميعات كمي ولفظي</span>
     </button>
+    <button class="track game" id="goGame"><span class="gbadge">جديد</span>
+      <span class="tr-t"><svg class="ttl" viewBox="0.00 0.00 228.96 66.96" role="img" aria-hidden="true"> <defs> <g> <g id="ggame-0-0"> <path d="M 13.86 0 C 15.39 0 16.21 -0.81 16.21 -2.35 L 16.21 -9.06 L 15.63 -9.06 C 13.19 -9.06 11.65 -9.64 10.17 -14.91 L 9.21 -18.37 L 2.87 -16.74 C 4.65 -10.60 5.85 -6.76 5.85 -3.35 C 5.85 1.34 3.59 4.31 -3.35 4.31 C -4.03 4.31 -4.70 4.31 -5.37 4.26 L -5.37 11.89 C -4.17 12.03 -2.97 12.13 -1.91 12.13 C 7.19 12.13 10.89 6.47 11.60 -0.67 C 12.23 -0.23 13 0 13.86 0 Z M 13.86 0 "/> </g> <g id="ggame-0-1"> <path d="M 1.43 -9.06 C 0.52 -9.06 0 -8.58 0 -7.62 L 0 0 L 6.62 0 C 13.67 0 20.33 -2.49 20.33 -10.45 C 20.33 -17.03 15.78 -20.00 8.92 -23.64 L 6.57 -24.89 L 26.09 -30.07 L 26.09 -37.51 L 3.98 -31.42 L 3.98 -19.23 L 5.08 -18.66 C 13.23 -14.39 14.58 -11.80 14.58 -10.74 C 14.58 -9.35 12.42 -9.06 6.66 -9.06 Z M 1.43 -9.06 "/> </g> <g id="ggame-0-2"> <path d="M 8.15 -18.13 L 2.63 -19.18 C 1.87 -16.16 1.43 -13.38 1.43 -10.93 C 1.43 -3.59 5.42 0.91 16.78 0.91 C 24.56 0.91 31.46 -1.19 35.64 -2.87 L 36.64 -7.72 C 37.70 -1.53 41.39 0 45.47 0 C 47.01 0 47.82 -0.81 47.82 -2.35 L 47.82 -9.06 C 44.85 -9.06 43.07 -9.44 43.07 -12.51 L 43.07 -17.46 L 36.36 -17.46 L 36.36 -11.56 C 36.36 -10.98 36.36 -10.41 36.41 -9.88 C 31.46 -8.96 24.46 -8.15 18.17 -8.15 C 10.12 -8.15 7.72 -9.5 7.72 -13.91 C 7.72 -15.10 7.86 -16.50 8.15 -18.13 Z M 19.66 14.72 L 24.70 9.64 L 19.66 4.60 L 14.63 9.64 Z M 19.66 14.72 "/> </g> <g id="ggame-0-3"> <path d="M 3.40 -14.96 C 3.93 -15.06 4.55 -15.16 5.37 -15.30 C 6.28 -13 7.38 -10.93 8.68 -9.16 C 6.57 -9.06 4.36 -9.06 2.30 -9.06 L 0 -7.10 L 0 0 C 4.03 0 8.01 -0.48 10.83 -1.82 L 14.67 -4.89 C 18.37 -1.05 22.40 0 28.20 0 C 29.98 0 30.55 -0.71 30.55 -2.16 L 30.55 -9.06 L 22.35 -9.06 C 22.21 -9.06 22.11 -9.06 21.97 -9.06 C 25.57 -11.60 27.05 -14.39 27.05 -16.93 C 27.05 -22.25 20.48 -23.89 14.29 -23.89 C 10.45 -23.89 7.57 -23.26 2.54 -21.97 Z M 12.47 -13.96 L 11.46 -15.97 C 12.23 -15.97 13 -16.02 13.71 -16.02 C 17.65 -16.02 21.30 -15.58 21.30 -14.05 C 21.30 -12.76 18.70 -11.27 15.73 -10.17 C 14.48 -10.89 13.43 -12.03 12.47 -13.96 Z M 12.47 -13.96 "/> </g> <g id="ggame-0-4"> <path d="M 2.30 -9.06 C 0.81 -9.06 0 -8.25 0 -6.76 L 0 0 C 8.73 0 11.22 -6.28 11.22 -15.01 L 11.22 -36.26 L 4.50 -36.26 L 4.50 -11.46 C 4.50 -9.73 3.74 -9.06 2.30 -9.06 Z M 2.30 -9.06 "/> </g> <g id="ggame-1-0"> <path d="M 9.59 0 L 9.59 -36.26 L 2.87 -36.26 L 2.87 0 Z M 9.59 0 "/> </g> <g id="ggame-1-1"> <path d="M 15.30 -28.35 L 10.07 -22.5 L 18.99 -13.38 C 19.71 -12.66 20.00 -12.03 20.00 -11.51 C 20.00 -9.69 16.21 -9.06 12.61 -9.06 C 8.20 -9.06 6.76 -10.02 6.76 -13.04 L 1.00 -13.04 C 0.76 -7.10 1.63 0 11.94 0 C 21.25 0 25.85 -5.80 25.85 -11.94 C 25.85 -15.16 24.60 -18.42 22.16 -21.05 Z M 15.30 -32.18 L 20.33 -37.27 L 15.30 -42.31 L 10.26 -37.27 Z M 15.30 -32.18 "/> </g> <g id="ggame-1-2"> <path d="M 4.55 11.51 C 20.24 11.51 23.60 0.43 23.60 -7.96 C 23.60 -17.84 18.90 -23.83 11.94 -23.83 C 6.18 -23.83 1.43 -19.71 1.43 -12.18 C 1.43 -5.37 5.27 -2.25 9.64 -2.25 C 11.56 -2.25 13.33 -2.87 15.39 -4.26 L 17.50 -9.83 C 17.75 -9.01 17.84 -8.05 17.84 -7.05 C 17.84 -1.87 14.96 3.59 3.88 3.59 L 2.10 3.59 L 2.10 11.51 Z M 11.32 -10.41 C 9.06 -10.41 6.71 -11.12 6.71 -13 C 6.71 -14.72 8.77 -15.68 10.74 -15.68 C 13.23 -15.68 16.02 -14.15 17.22 -10.79 C 15.73 -10.60 13.76 -10.41 11.32 -10.41 Z M 11.32 -10.41 "/> </g> <g id="ggame-1-3"> </g> </g> </defs> <g fill="currentColor" > <use xlink:href="#ggame-0-0" x="6.78" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-1" x="20.69" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-0" x="48.08" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-1" x="60.55" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-2" x="88.28" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-3" x="113.32" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-2" x="125.27" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-3" x="170.79" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-4" x="199.05" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-0" x="212.43" y="50.96"/> </g> </svg> <span class="sr">العب وذاكر</span></span>
+      <span class="tr-d">مغامرة مراحل: كل مرحلة لعبة، والأسئلة من التجميعات</span>
+      <span class="tr-chips"><i>البالونات</i><i>صح أو غلط</i><i>الزعيم</i></span>
+      <span class="tr-n">12 مرحلة لكل مادة · اجمع النجوم والكوينز</span>
+    </button>
   </section>
 
   <section class="view" id="v-qud">
@@ -353,6 +436,8 @@ html::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;ba
     <div class="chips qsecs" id="qSecs"></div>
     <div class="row2"><button class="cta" id="qToTah">تدرّب على التحصيلي الحين</button></div>
   </section>
+
+  <section class="view" id="v-game"><div id="gbody"></div></section>
 
   <section class="view" id="v-laws">
     <div class="top"><button class="back" id="lBack" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="brand"><svg class="ttl" viewBox="0 0 163.91 66.95" role="img" aria-hidden="true"> <defs> <g> <g id="glaws-0-0"> <path d="M 29.16 -21.97 L 22.83 -19.81 C 25.23 -13.52 25.51 -9.21 25.51 -8.15 C 25.51 -3.83 20.82 -2.30 15.73 -2.30 C 8.58 -2.30 6.52 -5.37 6.52 -9.83 C 6.52 -11.75 6.90 -13.96 7.43 -16.26 L 1.87 -17.17 C 0.91 -14.05 0.33 -10.89 0.33 -7.91 C 0.33 -0.09 4.17 6.37 14.82 6.37 C 24.94 6.37 31.17 0.52 31.66 -8.15 C 32.37 -7.91 33.05 -7.82 33.62 -7.82 C 36.55 -7.82 38.51 -10.12 40.10 -14.24 L 40.63 -15.63 L 43.70 -15.63 L 43.70 -21.97 L 40.39 -21.97 C 40.39 -16.02 38.28 -15.30 36.17 -15.30 C 33.82 -15.30 30.75 -16.21 29.16 -21.97 Z M 15.73 -20.10 L 20.77 -25.18 L 15.73 -30.22 L 10.69 -25.18 Z M 15.73 -20.10 "/> </g> <g id="glaws-0-1"> <path d="M 8.63 0 C 10.17 0 10.98 -0.81 10.98 -2.35 L 10.98 -9.06 C 6.81 -9.06 6.23 -9.92 6.23 -13 L 6.23 -21.97 L 0 -21.97 L 0 -10.12 C 0 -2.10 4.07 0 8.63 0 Z M -2.87 12.18 L 0.71 8.53 L 4.31 12.18 L 8.68 7.76 L 4.31 3.40 L 0.71 7.00 L -2.87 3.40 L -7.24 7.76 Z M -2.87 12.18 "/> </g> <g id="glaws-1-0"> <path d="M 0 0 C 8.87 0 15.63 -4.98 13.38 -16.98 L 12.32 -22.44 L 5.32 -21.10 L 6.81 -12.85 C 7.38 -9.59 6.42 -9.06 2.35 -9.06 C 0.81 -9.06 0 -8.25 0 -6.71 Z M 8.58 -26.28 L 13.62 -31.37 L 8.58 -36.41 L 3.55 -31.37 Z M 8.58 -26.28 "/> </g> <g id="glaws-1-1"> <path d="M 4.55 13.76 C 16.83 13.76 21.58 6.95 23.02 0 L 24.65 0 C 26.19 0 27.00 -0.81 27.00 -2.35 L 27.00 -9.06 L 23.41 -9.06 C 22.44 -16.93 18.08 -21.58 11.94 -21.58 C 6.18 -21.58 1.43 -17.46 1.43 -9.88 C 1.43 -3.11 5.23 0 9.35 0 L 16.78 0 C 15.16 3.30 11.41 5.85 3.88 5.85 L 2.10 5.85 L 2.10 13.76 Z M 6.71 -11.17 C 6.71 -12.66 8.77 -13.67 10.79 -13.67 C 13.19 -13.67 15.83 -12.23 17.12 -9.06 L 11.22 -9.06 C 9.01 -9.06 6.71 -9.59 6.71 -11.17 Z M 6.71 -11.17 "/> </g> <g id="glaws-1-2"> <path d="M 25.51 0 C 27.10 0 27.87 -0.76 27.87 -2.35 L 27.87 -9.06 C 25.66 -9.06 23.64 -9.16 21.77 -9.30 C 23.31 -11.12 24.46 -13.52 24.46 -16.50 C 24.46 -21.82 20.77 -25.90 14.39 -25.90 C 7.10 -25.90 3.40 -20.62 3.40 -15.58 C 3.40 -13.19 4.26 -10.98 5.70 -9.06 C 4.50 -9.06 3.35 -9.06 2.35 -9.06 C 0.81 -9.06 0 -8.25 0 -6.71 L 0 0 C 1.82 0 4.98 -0.19 6.62 -0.71 L 12.42 -3.59 C 16.78 -1.24 21.87 0 25.51 0 Z M 9.83 -29.74 L 13.43 -33.38 L 17.03 -29.74 L 21.39 -34.15 L 17.03 -38.51 L 13.43 -34.92 L 9.83 -38.51 L 5.46 -34.15 Z M 8.68 -14.96 C 8.68 -16.83 10.79 -17.98 13.86 -17.98 C 17.07 -17.98 18.70 -16.74 18.70 -14.91 C 18.70 -12.90 16.78 -11.51 14.63 -10.50 C 10.79 -11.56 8.68 -13.14 8.68 -14.96 Z M 8.68 -14.96 "/> </g> <g id="glaws-1-3"> <path d="M 2.30 -9.06 C 0.81 -9.06 0 -8.25 0 -6.76 L 0 0 C 8.73 0 11.22 -6.28 11.22 -15.01 L 11.22 -36.26 L 4.50 -36.26 L 4.50 -11.46 C 4.50 -9.73 3.74 -9.06 2.30 -9.06 Z M 2.30 -9.06 "/> </g> <g id="glaws-2-0"> <path d="M 9.59 0 L 9.59 -36.26 L 2.87 -36.26 L 2.87 0 Z M 9.59 0 "/> </g> </g> </defs> <g fill="currentColor" > <use xlink:href="#glaws-0-0" x="6.25" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#glaws-0-1" x="46.64" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#glaws-1-0" x="55.32" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#glaws-2-0" x="71.06" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#glaws-1-1" x="83.53" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#glaws-1-2" x="108.23" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#glaws-1-3" x="133.80" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#glaws-2-0" x="147.19" y="50.96"/> </g> </svg> <span class="sr">القوانين</span></span><span></span></div>
@@ -490,7 +575,7 @@ function moveTab(b,a){const nav=document.querySelector('nav.tabs'),ind=$('tabInd
     ind.lastChild.animate([{transform:'scale(1,1)'},{transform:`scale(${1+.14*far},${1-.08*far})`,offset:.35},{transform:'scale(.96,1.04)',offset:.7},{transform:'scale(1,1)'}],{duration:560,easing:'ease-in-out'})}}
 function show(v){const from=curV;if(v!==curV){prevV=curV;curV=v;if(v!=='round')ev('view:'+v)}
   const el=$('v-'+v),a=TABS.indexOf(from),b=TABS.indexOf(v);if(el){el.classList.remove('from-s','from-e');if(a>-1&&b>-1&&a!==b)el.classList.add(b>a?'from-e':'from-s')}
-  if(b>-1)moveTab(b,a);document.body.classList.toggle('onstart',['start','qud','laws','rank'].includes(v));if(v==='rank')drawRank();if(v==='laws')drawLaws();if(v==='qud')drawQud();if(v==='start')drawHome();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  if(b>-1)moveTab(b,a);document.body.classList.toggle('onstart',['start','qud','laws','rank','game'].includes(v));if(v==='game')drawGMap();if(v==='rank')drawRank();if(v==='laws')drawLaws();if(v==='qud')drawQud();if(v==='start')drawHome();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
   document.body.classList.toggle('inround',v==='round'||(v==='test'&&T.on));window.scrollTo(0,0);
   if(v==='home')drawHome();if(v==='prog')drawProg();if(v==='test'&&!T.on)drawTestStart()}
@@ -764,6 +849,133 @@ if(inClaude){Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u]
   const done=()=>h.classList.remove('splash-on');sp.addEventListener('animationend',e=>{if(e.target===sp)done()});sp.onclick=done;setTimeout(done,1800)})();
 
 // ---------- boot
+// ---------- game: مغامرة المراحل (كل مرحلة لعبة، والأسئلة من البنك)
+const GW={ql:{n:'اللفظي',c:'var(--math)'},qk:{n:'الكمي',c:'var(--phys)'},bio:{n:'الأحياء',c:'var(--bio)'},chem:{n:'الكيمياء',c:'var(--chem)'},phys:{n:'الفيزياء',c:'var(--phys)'},math:{n:'الرياضيات',c:'var(--math)'}};
+const GSEQ=['b','t','b','t','b','k','t','b','t','b','t','K'],GNS=GSEQ.length;
+const GN={b:'البالونات',t:'صح أو غلط',k:'الحارس',K:'الزعيم'};
+const GHOW={b:'الإجابات بالونات تطير لفوق. افقع الإجابة الصح قبل ما تطير.',t:'تطلع لك جملة فيها سؤال وإجابة. اسحبها يمين إذا الإجابة صح، ويسار إذا غلط.',k:'جاوب صح عشان تضرب الحارس. معك 3 قلوب، وكل غلطة تاخذ قلب.',K:'الزعيم أقوى وأسئلته أكثر. معك 3 قلوب بس.'};
+const STAR=on=>`<svg viewBox="0 0 24 24" class="${on?'on':''}"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z" fill="${on?'#ffd23f':'var(--line)'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const HEART=on=>`<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.5 8.2 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.7 4.5 6.9-1.8 4.5-9.3 9.1-9.3 9.1z" fill="${on?'#ff5c9e':'var(--line)'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const GIC={b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16l-1 2h2zM12 18c0 2-2 2-2 4"/></svg>',
+ t:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3 3 5-6M14 8l7 7M21 8l-7 7"/></svg>'};
+const MON=(c,big)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 ${big?30:38}l8-22 10 18M80 ${big?30:38}l-8-22-10 18" fill="${c}" stroke="#171a3a" stroke-width="4" stroke-linejoin="round"/><rect x="12" y="28" width="76" height="62" rx="30" fill="${c}" stroke="#171a3a" stroke-width="4"/><circle cx="36" cy="54" r="9" fill="#fff" stroke="#171a3a" stroke-width="3"/><circle cx="64" cy="54" r="9" fill="#fff" stroke="#171a3a" stroke-width="3"/><circle cx="38" cy="56" r="4" fill="#171a3a"/><circle cx="62" cy="56" r="4" fill="#171a3a"/><path d="M30 42l12 5M70 42l-12 5" stroke="#171a3a" stroke-width="4" stroke-linecap="round"/><path d="M38 74q12 -8 24 0" fill="none" stroke="#171a3a" stroke-width="4" stroke-linecap="round"/>${big?'<path d="M30 28l6-12 8 9 6-12 6 12 8-9 6 12z" fill="#ffd23f" stroke="#171a3a" stroke-width="3" stroke-linejoin="round"/>':''}</svg>`;
+st.gm=st.gm||{};let gW=st.gmw||'ql',G=null;
+const gStars=w=>{const a=st.gm[w]||[];return Array.from({length:GNS},(_,i)=>a[i]|0)};
+const gOk=q=>q&&q.o&&q.o.length===4&&!q.svg&&!q.osvg&&!q.fimg&&!q.img&&!q.psg&&String(q.q||'').length<170&&q.o.every(o=>String(o).length<46);
+function gPool(w){if(w[0]==='q')return tri(qIds(q=>q.s===w&&gOk(q)));return uniq(tri(B.map((q,i)=>q.s===w&&gOk(q)?i:-1).filter(i=>i>=0)))}
+function gUI(on){document.body.classList.toggle('inround',!!on)}
+function gTop(t,extra){return `<div class="gtop"><button class="x" id="gQuit" aria-label="رجوع للخريطة"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><span class="ttlx">${t}</span>${extra||''}</div>`}
+function gBind(){const x=$('gQuit');if(x)x.onclick=()=>{gStop();drawGMap()}}
+function gStop(){if(G){G.dead=true;cancelAnimationFrame(G.raf);clearInterval(G.iv);clearTimeout(G.to)}gUI(false)}
+
+// ---------- الخريطة
+function drawGMap(){gStop();G=null;const w=gW,S=gStars(w),cur=S.findIndex(s=>!s);
+  const tot=w=>gStars(w).reduce((a,b)=>a+b,0);
+  const X=[50,78,58,24,40,70,50,22,44,76,56,50],H=124;
+  const pts=GSEQ.map((_,i)=>[X[i],i*H+48]);
+  const road=pts.map((p,i)=>(i?'L':'M')+p[0]*4.2+' '+p[1]).join(' ');
+  $('gbody').innerHTML=`<div class="top"><button class="back" id="gBack" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="brand"><svg class="ttl" viewBox="0.00 0.00 228.96 66.96" role="img" aria-hidden="true"> <defs> <g> <g id="ggame-0-0"> <path d="M 13.86 0 C 15.39 0 16.21 -0.81 16.21 -2.35 L 16.21 -9.06 L 15.63 -9.06 C 13.19 -9.06 11.65 -9.64 10.17 -14.91 L 9.21 -18.37 L 2.87 -16.74 C 4.65 -10.60 5.85 -6.76 5.85 -3.35 C 5.85 1.34 3.59 4.31 -3.35 4.31 C -4.03 4.31 -4.70 4.31 -5.37 4.26 L -5.37 11.89 C -4.17 12.03 -2.97 12.13 -1.91 12.13 C 7.19 12.13 10.89 6.47 11.60 -0.67 C 12.23 -0.23 13 0 13.86 0 Z M 13.86 0 "/> </g> <g id="ggame-0-1"> <path d="M 1.43 -9.06 C 0.52 -9.06 0 -8.58 0 -7.62 L 0 0 L 6.62 0 C 13.67 0 20.33 -2.49 20.33 -10.45 C 20.33 -17.03 15.78 -20.00 8.92 -23.64 L 6.57 -24.89 L 26.09 -30.07 L 26.09 -37.51 L 3.98 -31.42 L 3.98 -19.23 L 5.08 -18.66 C 13.23 -14.39 14.58 -11.80 14.58 -10.74 C 14.58 -9.35 12.42 -9.06 6.66 -9.06 Z M 1.43 -9.06 "/> </g> <g id="ggame-0-2"> <path d="M 8.15 -18.13 L 2.63 -19.18 C 1.87 -16.16 1.43 -13.38 1.43 -10.93 C 1.43 -3.59 5.42 0.91 16.78 0.91 C 24.56 0.91 31.46 -1.19 35.64 -2.87 L 36.64 -7.72 C 37.70 -1.53 41.39 0 45.47 0 C 47.01 0 47.82 -0.81 47.82 -2.35 L 47.82 -9.06 C 44.85 -9.06 43.07 -9.44 43.07 -12.51 L 43.07 -17.46 L 36.36 -17.46 L 36.36 -11.56 C 36.36 -10.98 36.36 -10.41 36.41 -9.88 C 31.46 -8.96 24.46 -8.15 18.17 -8.15 C 10.12 -8.15 7.72 -9.5 7.72 -13.91 C 7.72 -15.10 7.86 -16.50 8.15 -18.13 Z M 19.66 14.72 L 24.70 9.64 L 19.66 4.60 L 14.63 9.64 Z M 19.66 14.72 "/> </g> <g id="ggame-0-3"> <path d="M 3.40 -14.96 C 3.93 -15.06 4.55 -15.16 5.37 -15.30 C 6.28 -13 7.38 -10.93 8.68 -9.16 C 6.57 -9.06 4.36 -9.06 2.30 -9.06 L 0 -7.10 L 0 0 C 4.03 0 8.01 -0.48 10.83 -1.82 L 14.67 -4.89 C 18.37 -1.05 22.40 0 28.20 0 C 29.98 0 30.55 -0.71 30.55 -2.16 L 30.55 -9.06 L 22.35 -9.06 C 22.21 -9.06 22.11 -9.06 21.97 -9.06 C 25.57 -11.60 27.05 -14.39 27.05 -16.93 C 27.05 -22.25 20.48 -23.89 14.29 -23.89 C 10.45 -23.89 7.57 -23.26 2.54 -21.97 Z M 12.47 -13.96 L 11.46 -15.97 C 12.23 -15.97 13 -16.02 13.71 -16.02 C 17.65 -16.02 21.30 -15.58 21.30 -14.05 C 21.30 -12.76 18.70 -11.27 15.73 -10.17 C 14.48 -10.89 13.43 -12.03 12.47 -13.96 Z M 12.47 -13.96 "/> </g> <g id="ggame-0-4"> <path d="M 2.30 -9.06 C 0.81 -9.06 0 -8.25 0 -6.76 L 0 0 C 8.73 0 11.22 -6.28 11.22 -15.01 L 11.22 -36.26 L 4.50 -36.26 L 4.50 -11.46 C 4.50 -9.73 3.74 -9.06 2.30 -9.06 Z M 2.30 -9.06 "/> </g> <g id="ggame-1-0"> <path d="M 9.59 0 L 9.59 -36.26 L 2.87 -36.26 L 2.87 0 Z M 9.59 0 "/> </g> <g id="ggame-1-1"> <path d="M 15.30 -28.35 L 10.07 -22.5 L 18.99 -13.38 C 19.71 -12.66 20.00 -12.03 20.00 -11.51 C 20.00 -9.69 16.21 -9.06 12.61 -9.06 C 8.20 -9.06 6.76 -10.02 6.76 -13.04 L 1.00 -13.04 C 0.76 -7.10 1.63 0 11.94 0 C 21.25 0 25.85 -5.80 25.85 -11.94 C 25.85 -15.16 24.60 -18.42 22.16 -21.05 Z M 15.30 -32.18 L 20.33 -37.27 L 15.30 -42.31 L 10.26 -37.27 Z M 15.30 -32.18 "/> </g> <g id="ggame-1-2"> <path d="M 4.55 11.51 C 20.24 11.51 23.60 0.43 23.60 -7.96 C 23.60 -17.84 18.90 -23.83 11.94 -23.83 C 6.18 -23.83 1.43 -19.71 1.43 -12.18 C 1.43 -5.37 5.27 -2.25 9.64 -2.25 C 11.56 -2.25 13.33 -2.87 15.39 -4.26 L 17.50 -9.83 C 17.75 -9.01 17.84 -8.05 17.84 -7.05 C 17.84 -1.87 14.96 3.59 3.88 3.59 L 2.10 3.59 L 2.10 11.51 Z M 11.32 -10.41 C 9.06 -10.41 6.71 -11.12 6.71 -13 C 6.71 -14.72 8.77 -15.68 10.74 -15.68 C 13.23 -15.68 16.02 -14.15 17.22 -10.79 C 15.73 -10.60 13.76 -10.41 11.32 -10.41 Z M 11.32 -10.41 "/> </g> <g id="ggame-1-3"> </g> </g> </defs> <g fill="currentColor" > <use xlink:href="#ggame-0-0" x="6.78" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-1" x="20.69" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-0" x="48.08" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-1" x="60.55" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-2" x="88.28" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-3" x="113.32" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-2" x="125.27" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-3" x="170.79" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-4" x="199.05" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-0" x="212.43" y="50.96"/> </g> </svg> <span class="sr">العب وذاكر</span></span><span class="pills"><button class="pill" data-go="rank" title="كوينزك">${COIN}<span class="xpv">${fmtC(st.xp)}</span></button></span></div>
+   <div class="gworlds" role="group" aria-label="اختر المادة">${Object.keys(GW).map(k=>`<button data-w="${k}" aria-pressed="${k===w}" style="--wc:${GW[k].c}">${GW[k].n}<small>${tot(k)}/${GNS*3}</small></button>`).join('')}</div>
+   <p class="gnote">كل مرحلة لعبة مختلفة، والأسئلة من التجميعات. نجمة وحدة تفتح لك المرحلة اللي بعدها.</p>
+   <div class="gmap" style="height:${GNS*H}px;--wc:${GW[w].c}"><svg class="road" viewBox="0 0 420 ${GNS*H}" preserveAspectRatio="none"><path d="${road}" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".5"/></svg>
+   ${GSEQ.map((t,i)=>{const lock=i>0&&!S[i-1],boss=t==='k'||t==='K';
+     return `<button class="gnode${boss?' boss':''}${lock?' lock':''}${i===cur&&!lock?' cur':''}" data-i="${i}" style="position:absolute;left:${X[i]}%;top:${i*H+48}px;transform:translate(-50%,-${boss?44:36}px)" ${lock?'aria-disabled="true"':''} aria-label="المرحلة ${i+1}: ${GN[t]}${lock?' (مقفلة)':''}">
+      <span class="gc">${lock?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>':boss?MON('#ff5c9e',t==='K').replace('<svg','<svg style="width:'+(t==='K'?64:54)+'px;height:auto"'):GIC[t]}</span>
+      <span class="gl">${i+1}. ${GN[t]}</span><span class="gs">${[0,1,2].map(k=>STAR(k<S[i])).join('')}</span></button>`}).join('')}</div>`;
+  $('gBack').onclick=()=>show('start');
+  $('gbody').querySelectorAll('.gworlds button').forEach(b=>b.onclick=()=>{gW=st.gmw=b.dataset.w;save();drawGMap()});
+  $('gbody').querySelectorAll('.gnode').forEach(b=>b.onclick=()=>{if(b.classList.contains('lock'))return toast('خلّص المرحلة اللي قبلها بنجمة وحدة على الأقل');gIntro(+b.dataset.i)});
+  const c=$('gbody').querySelector('.gnode.cur');if(c&&cur>1)setTimeout(()=>c.scrollIntoView({block:'center',behavior:RM.matches?'auto':'smooth'}),60)}
+
+function gIntro(s){const t=GSEQ[s];if(!(gW[0]==='q'?Object.keys(QB).length:B.length))return toast('الأسئلة لسه تتحمّل…');
+  $('gbody').innerHTML=gTop(`المرحلة ${s+1} · ${GW[gW].n}`)+`<div class="gend"><div style="width:110px;margin:0 auto 8px;color:var(--ink)">${t==='k'||t==='K'?MON('#ff5c9e',t==='K'):'<span class="gnode" style="width:auto;margin:0"><span class="gc" style="width:96px;height:96px;--wc:'+GW[gW].c+'">'+GIC[t].replace('<svg','<svg style="width:48px;height:48px"')+'</span></span>'}</div><h2 class="disp">${GN[t]}</h2><p>${GHOW[t]}</p><button class="cta" id="gGo">ابدأ</button></div>`;
+  gUI(true);gBind();$('gGo').onclick=()=>gStart(s);$('gGo').focus()}
+
+function gStart(s){gStop();const t=GSEQ[s];const ids=gPool(gW);if(ids.length<8)return toast('ما فيه أسئلة كفاية هنا');
+  G={w:gW,s,t,ids:ids.slice(0,t==='t'?8:t==='b'?6:t==='k'?14:18),i:0,res:[],xp:0,wrong:[],hearts:3,hp:t==='K'?7:5,dead:false};G.hpMax=G.hp;
+  ev('game:'+gW+'-'+(s+1));gUI(true);window.scrollTo(0,0);
+  if(t==='b')gBalloon();else if(t==='t')gTF();else gBoss()}
+function gAnswer(id,ok,k){const q=Q(id);G.res.push(ok);if(!ok)G.wrong.push(id);ev('ans:'+(q.s||'x'));if(ok)ev('ok:'+(q.s||'x'));record(id,ok,0);if(ok)G.xp+=10}
+
+// ---------- لعبة البالونات
+function gBalloon(){if(G.dead)return;if(G.i>=G.ids.length)return gEnd();
+  const id=G.ids[G.i],q=Q(id),dur=Math.max(5.2,9.5-G.s*.4)*1000,BC=['#ffd23f','#5cc8ff','#ff7ab3','#3be8b0'];
+  $('gbody').innerHTML=gTop(`البالونات · ${G.i+1} من ${G.ids.length}`,`<span class="pill">${COIN}${G.xp}</span>`)+`<div class="gq"><span class="gk">${q.sec||GW[G.w].n}</span>${fmtT(q.q)}</div>`+
+   (RM.matches?`<div class="gbar" style="margin-top:12px"><i id="gT"></i></div><div class="gstatic">`:`<div class="gsky" id="gSky">`)+
+   q.o.map((o,k)=>`<button class="balloon" data-k="${k}" style="--bc:${BC[k]}"><span class="bl">${L[k]}</span>${fmtT(o)}</button>`).join('')+'</div>';
+  gBind();const bs=[...$('gbody').querySelectorAll('.balloon')];let done=false;
+  const finish=(k)=>{if(done)return;done=true;cancelAnimationFrame(G.raf);clearInterval(G.iv);const ok=k===q.a;gAnswer(id,ok,k);
+    bs.forEach(b=>b.disabled=true);if(k>=0){if(ok)bs[k].classList.add('pop');else bs[k].classList.add('miss')}
+    if(!ok)bs[q.a].classList.add('good');
+    G.to=setTimeout(()=>{G.i++;gBalloon()},ok?520:1500)};
+  bs.forEach(b=>b.onclick=()=>finish(+b.dataset.k));
+  if(RM.matches){const t0=Date.now();G.iv=setInterval(()=>{const p=1-(Date.now()-t0)/dur;$('gT').style.transform=`scaleX(${Math.max(0,p)})`;if(p<=0)finish(-1)},100);return}
+  const sky=$('gSky'),H=sky.clientHeight,col=[[0,1.7],[.35,2.05]].map(shuffle);
+  const order=shuffle([0,1,2,3]);const B2=order.map((k,j)=>({el:bs[k],x:j%2?52:2,delay:col[j%2][j>>1]*1000,sp:(.92+Math.random()*.16)*dur}));
+  B2.forEach(b=>{b.el.style.left=b.x+'%';b.h=b.el.offsetHeight;b.el.style.transform=`translateY(${b.h+50}px)`});
+  const t0=performance.now();
+  const step=now=>{if(G.dead||done)return;let gone=0;
+    B2.forEach(b=>{const p=Math.max(0,(now-t0-b.delay)/b.sp);const y=(b.h+50)-p*(H+b.h*2+60);const tr=`translateY(${y}px) rotate(${Math.sin((now+b.delay)/500)*4}deg)`;b.el.style.transform=tr;b.el.style.setProperty('--t',tr);if(p>=1)gone++;
+      if(p>=1&&+b.el.dataset.k===q.a)gone=99});
+    if(gone>=4)return finish(-1);G.raf=requestAnimationFrame(step)};
+  G.raf=requestAnimationFrame(step)}
+
+// ---------- صح أو غلط
+function gTF(){if(G.dead)return;if(G.i>=G.ids.length)return gEnd();
+  const id=G.ids[G.i],q=Q(id),truth=Math.random()<.5,others=[0,1,2,3].filter(k=>k!==q.a),cand=truth?q.a:others[Math.floor(Math.random()*3)];
+  const dur=Math.max(5,9-G.s*.3)*1000;
+  $('gbody').innerHTML=gTop(`صح أو غلط · ${G.i+1} من ${G.ids.length}`,`<span class="pill">${COIN}${G.xp}</span>`)+`<div class="gbar"><i id="gT"></i></div>
+   <div class="tfwrap"><div class="tfcard" id="tfC"><span class="stamp y">صح</span><span class="stamp n">غلط</span><div><span class="gk" style="display:block;font-size:13px;color:var(--mute);font-weight:700">${q.sec||GW[G.w].n}</span>${fmtT(q.q)}</div><div class="ga"><small>الإجابة:</small>${fmtT(q.o[cand])}</div></div></div>
+   <div class="tfbtns"><button class="y" id="tfY">صح ✓</button><button class="n" id="tfN">غلط ✗</button></div><p class="tfhint">اسحب البطاقة يمين لـ«صح» ويسار لـ«غلط»</p>`;
+  gBind();const c=$('tfC'),sy=c.querySelector('.stamp.y'),sn=c.querySelector('.stamp.n');let done=false;
+  const finish=say=>{if(done)return;done=true;clearInterval(G.iv);const ok=say===null?false:say===truth;G.res.push(ok);if(ok){G.xp+=5;st.xp+=5;queueSync();save()}else G.wrong.push(id);ev('tf:'+(ok?'ok':'no'));
+    const dir=say===false?-1:1;if(!RM.matches)c.animate([{transform:c.style.transform||'none'},{transform:`translateX(${dir*140}%) rotate(${dir*18}deg)`,opacity:0}],{duration:300,easing:'cubic-bezier(0.23,1,0.32,1)',fill:'forwards'});else c.style.opacity=0;
+    $('tfY').disabled=$('tfN').disabled=true;
+    const fb=document.createElement('div');fb.className='gq';fb.style.cssText=`position:absolute;inset:auto 0 0 0;text-align:center;background:${ok?'var(--ok)':'var(--bad)'};color:${ok?'#171a3a':'#fff'}`;
+    fb.innerHTML=ok?`<b class="disp" style="font-size:24px">كفو! +5</b>`:`<b class="disp" style="font-size:20px">${say===null?'خلص الوقت':'لا'}</b><div style="font-size:15px">الإجابة الصحيحة: ${fmtT(q.o[q.a])}</div>`;
+    $('gbody').querySelector('.tfwrap').append(fb);
+    G.to=setTimeout(()=>{G.i++;gTF()},ok?650:1700)};
+  $('tfY').onclick=()=>finish(true);$('tfN').onclick=()=>finish(false);
+  let x0=null,dx=0;
+  c.onpointerdown=e=>{if(done)return;x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+  c.onpointermove=e=>{if(x0===null||done)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;sy.style.opacity=Math.max(0,dx/90);sn.style.opacity=Math.max(0,-dx/90)};
+  c.onpointerup=c.onpointercancel=()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>80)finish(dx>0);else{c.style.transition='transform .25s cubic-bezier(0.23,1,0.32,1)';c.style.transform='';sy.style.opacity=sn.style.opacity=0}};
+  const t0=Date.now();G.iv=setInterval(()=>{const p=1-(Date.now()-t0)/dur;const b=$('gT');if(b)b.style.transform=`scaleX(${Math.max(0,p)})`;if(p<=0)finish(null)},100)}
+
+// ---------- الحارس والزعيم
+function gBoss(){if(G.dead)return;if(G.hp<=0||G.hearts<=0||G.i>=G.ids.length)return gEnd();
+  const id=G.ids[G.i],q=Q(id),dur=Math.max(12,24-G.s*.8)*1000,big=G.t==='K';
+  $('gbody').innerHTML=gTop(big?'الزعيم':'الحارس',`<span class="hearts" aria-label="${G.hearts} قلوب">${[0,1,2].map(k=>HEART(k<G.hearts)).join('')}</span>`)+
+   `<div class="arena"><div class="mon" id="gMon">${MON('#ff5c9e',big)}</div><div class="hp"><b>${big?'الزعيم':'الحارس'} · ${G.hp} من ${G.hpMax}</b><div class="gbar"><i id="gHP" style="transform:scaleX(${G.hp/G.hpMax})"></i></div></div></div>
+   <div class="gbar"><i id="gT"></i></div><div class="gq"><span class="gk">${q.sec||GW[G.w].n}</span>${fmtT(q.q)}</div>
+   <div class="opts" style="margin-top:12px">${q.o.map((t,k)=>`<button class="opt" data-k="${k}"><span class="bub">${L[k]}</span><span class="ot">${fmtT(t)}</span></button>`).join('')}</div>`;
+  gBind();const bs=[...$('gbody').querySelectorAll('.opt')];let done=false;
+  const finish=k=>{if(done)return;done=true;clearInterval(G.iv);const ok=k===q.a;gAnswer(id,ok,k);bs.forEach(b=>b.disabled=true);
+    if(k>=0)bs[k].classList.add(ok?'ok':'bad');if(!ok)bs[q.a].classList.add('ok');
+    if(ok){G.hp--;$('gHP').style.transform=`scaleX(${G.hp/G.hpMax})`;const m=$('gMon');m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit');
+      const d=document.createElement('span');d.className='dmg';d.textContent='-1';d.style.cssText='left:40px;top:10px';m.parentNode.style.position='relative';m.parentNode.append(d)}
+    else{G.hearts--;const g=$('gbody');g.classList.remove('gshake');void g.offsetWidth;g.classList.add('gshake');$('gbody').querySelector('.hearts').innerHTML=[0,1,2].map(k=>HEART(k<G.hearts)).join('')}
+    G.to=setTimeout(()=>{G.i++;gBoss()},ok?650:1500)};
+  bs.forEach(b=>b.onclick=()=>finish(+b.dataset.k));
+  const t0=Date.now();G.iv=setInterval(()=>{const p=1-(Date.now()-t0)/dur;const b=$('gT');if(b)b.style.transform=`scaleX(${Math.max(0,p)})`;if(p<=0)finish(-1)},100)}
+
+// ---------- النهاية
+function gEnd(){const s=G.s,t=G.t,n=G.res.length,ok=G.res.filter(Boolean).length;let stars;
+  if(t==='k'||t==='K')stars=G.hp<=0?Math.max(1,G.hearts):0;else{const r=n?ok/n:0;stars=r>=.9?3:r>=.7?2:r>=.5?1:0}
+  const S=gStars(G.w),prev=S[s],gain=Math.max(0,stars-prev);if(stars>prev){S[s]=stars;st.gm[G.w]=S}
+  const bonus=gain*10;if(bonus){st.xp+=bonus;queueSync()}save();ev('gwin:'+G.w+'-'+(s+1)+'-'+stars);
+  const next=s+1<GNS&&S[s]>0;const boss=t==='k'||t==='K';
+  const title=stars===3?'مرحلة كاملة!':stars?'عديتها!':boss?'غلبك هالمرة':'قربت!';
+  const sub=boss?(stars?`هزمته وباقي معك ${G.hearts} ${G.hearts===1?'قلب':'قلوب'}`:'خلصت قلوبك قبل ما تهزمه'):`جاوبت ${ok} من ${n} صح`;
+  const W=[...new Set(G.wrong)].slice(0,5);
+  $('gbody').innerHTML=gTop(`المرحلة ${s+1} · ${GN[t]}`)+`<div class="gend"><div class="bigstars">${[0,1,2].map(k=>STAR(k<stars)).join('')}</div><h2 class="disp">${title}</h2><p>${sub}${G.xp+bonus?` · +${G.xp+bonus} كوينز`:''}${gain?` (منها ${bonus} مكافأة نجوم)`:''}</p>
+   ${next?`<button class="cta" id="gNext">المرحلة ${s+2}: ${GN[GSEQ[s+1]]}</button>`:''}<button class="cta${next?' ghost':''}" id="gAgain">${stars?'العبها مرة ثانية':'حاول مرة ثانية'}</button><button class="cta ghost" id="gMap">الخريطة</button>
+   ${W.length?`<div class="wrongs"><h3>راجع هذي:</h3><ol>${W.map(id=>{const q=Q(id);return `<li>${fmtT(q.q)}<br><b style="color:var(--okd)">${fmtT(q.o[q.a])}</b></li>`}).join('')}</ol></div>`:''}</div>`;
+  gStop();gUI(true);gBind();if(next)$('gNext').onclick=()=>gIntro(s+1);$('gAgain').onclick=()=>gStart(s);$('gMap').onclick=drawGMap;
+  if(!next&&s+1===GNS&&stars)toast('خلّصت الخريطة كاملة! جرّب مادة ثانية')}
+$('goGame').onclick=()=>show('game');
+if(location.hostname==='localhost')Object.assign(window,{mzA:()=>Q(G.ids[G.i]).a,mzSet:o=>{st.gm=o;save();drawGMap()},mzSt:()=>st});
+
 $('goTah').onclick=()=>show('home');$('goQud').onclick=()=>show('qud');$('qBack').onclick=()=>show('start');$('qToTah').onclick=()=>show('home');$('toStart').onclick=()=>show('start');
 document.body.classList.add('onstart');
 drawHome();

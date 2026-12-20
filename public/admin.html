@@ -100,6 +100,7 @@ function dash(S){const sum={},perDay={};S.events.forEach(e=>{sum[e.k]=(sum[e.k]|
     <div class="box"><h3>الإجابات حسب المادة</h3><p>عدد الأسئلة اللي جاوبوها، ونسبة الصح.</p>${bars(subs)}</div>
     <div class="box"><h3>الصفحات اللي يفتحونها</h3>${bars(views)}</div>
     <div class="box"><h3>من وين يجون</h3><p>الرابط اللي جابهم للموقع. اللي من واتساب وسناب يطلع غالباً «مباشر».</p>${bars(refL)}</div>
+    <div class="box"><h3>العب وذاكر</h3><p>كم مرة بدأوا كل مرحلة، وكم مرة عدّوها بنجمة أو أكثر.</p>${(()=>{const st={},win={};g('game:').forEach(([k,v])=>{const s=+k.split('-').pop();st[s]=(st[s]||0)+v});g('gwin:').forEach(([k,v])=>{const p=k.split('-');const s=+p[1],n=+p[2];if(n>0)win[s]=(win[s]||0)+v});const L=Object.keys(st).map(Number).sort((a,b)=>a-b).map(s=>['المرحلة '+s,st[s],win[s]?'عدّوها '+Math.round(win[s]/st[s]*100)+'%':'']);return bars(L)})()}</div>
     <div class="box"><h3>الأجهزة والتسجيل</h3>${bars([['جوال',m],['كمبيوتر',d]])}${bars([['شافوا طلب التسجيل',rp],['سجّلوا فعلاً',rn,rp?Math.round(rn/rp*100)+'%':'']])}${bars([['بدأوا اختبار محاكي',tests],['كمّلوه',sum.tend||0]])}</div>
    </div>`}
 function dur(s){s=Math.round(s||0);if(s<60)return s+' ث';const m=Math.floor(s/60),r=s%60;if(m<60)return m+' د'+(r?' '+r+' ث':'');const h=Math.floor(m/60);return h+' س '+(m%60)+' د'}
