@@ -296,6 +296,17 @@ button.pill{cursor:pointer;font:inherit;font-weight:600;color:var(--ink)}
 @keyframes gFbIn{from{transform:translateY(-8px) scale(.96);opacity:0}}
 .gtop .gsnd{flex:none}.gtop .gsnd svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){.gfb{animation:none}}
+.rq{min-height:0;padding:10px 14px;font-size:16.5px}
+.rchips{display:flex;direction:ltr;gap:6px;margin-top:8px}
+.rchips span{flex:1;direction:rtl;background:var(--card);border:2.5px solid var(--ink);border-radius:12px;padding:6px 8px;font-size:14.5px;font-weight:700;line-height:1.35;text-align:center;box-shadow:inset 0 5px 0 var(--gc)}
+.rchips b{display:block;width:24px;height:24px;margin:2px auto 3px;border-radius:50%;background:var(--gc);border:2px solid #171a3a;color:#171a3a;font-size:13px;line-height:20px}
+.rwrap{position:relative;margin-top:8px;border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:4px 4px 0 var(--sh)}
+.rwrap canvas{display:block;width:100%;height:min(46vh,420px);touch-action:none}
+.rhud{position:absolute;top:8px;inset-inline:10px;display:flex;justify-content:space-between;font:800 18px "Readex Pro";color:#171a3a;pointer-events:none;font-variant-numeric:tabular-nums}
+.rhud span{background:rgba(255,255,255,.8);border:2px solid #171a3a;border-radius:999px;padding:2px 10px;display:flex;gap:4px;align-items:center}.rhud svg{width:18px;height:18px}
+.rbtns{display:flex;gap:10px;margin-top:10px;direction:ltr}
+.rbtns button{flex:1;min-height:54px;border-radius:16px;border:2.5px solid var(--ink);background:var(--card);box-shadow:0 4px 0 var(--sh);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.rbtns button svg{width:26px;height:26px}
 .gend{text-align:center;padding:24px 8px}
 .gend .bigstars{display:flex;justify-content:center;gap:6px;margin:10px 0 16px}
 .gend .bigstars svg{width:64px;height:64px;opacity:.25;transform:scale(.6)}
@@ -429,7 +440,7 @@ html::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;ba
     <button class="track game" id="goGame"><span class="gbadge">جديد</span>
       <span class="tr-t"><svg class="ttl" viewBox="0.00 0.00 228.96 66.96" role="img" aria-hidden="true"> <defs> <g> <g id="ggame-0-0"> <path d="M 13.86 0 C 15.39 0 16.21 -0.81 16.21 -2.35 L 16.21 -9.06 L 15.63 -9.06 C 13.19 -9.06 11.65 -9.64 10.17 -14.91 L 9.21 -18.37 L 2.87 -16.74 C 4.65 -10.60 5.85 -6.76 5.85 -3.35 C 5.85 1.34 3.59 4.31 -3.35 4.31 C -4.03 4.31 -4.70 4.31 -5.37 4.26 L -5.37 11.89 C -4.17 12.03 -2.97 12.13 -1.91 12.13 C 7.19 12.13 10.89 6.47 11.60 -0.67 C 12.23 -0.23 13 0 13.86 0 Z M 13.86 0 "/> </g> <g id="ggame-0-1"> <path d="M 1.43 -9.06 C 0.52 -9.06 0 -8.58 0 -7.62 L 0 0 L 6.62 0 C 13.67 0 20.33 -2.49 20.33 -10.45 C 20.33 -17.03 15.78 -20.00 8.92 -23.64 L 6.57 -24.89 L 26.09 -30.07 L 26.09 -37.51 L 3.98 -31.42 L 3.98 -19.23 L 5.08 -18.66 C 13.23 -14.39 14.58 -11.80 14.58 -10.74 C 14.58 -9.35 12.42 -9.06 6.66 -9.06 Z M 1.43 -9.06 "/> </g> <g id="ggame-0-2"> <path d="M 8.15 -18.13 L 2.63 -19.18 C 1.87 -16.16 1.43 -13.38 1.43 -10.93 C 1.43 -3.59 5.42 0.91 16.78 0.91 C 24.56 0.91 31.46 -1.19 35.64 -2.87 L 36.64 -7.72 C 37.70 -1.53 41.39 0 45.47 0 C 47.01 0 47.82 -0.81 47.82 -2.35 L 47.82 -9.06 C 44.85 -9.06 43.07 -9.44 43.07 -12.51 L 43.07 -17.46 L 36.36 -17.46 L 36.36 -11.56 C 36.36 -10.98 36.36 -10.41 36.41 -9.88 C 31.46 -8.96 24.46 -8.15 18.17 -8.15 C 10.12 -8.15 7.72 -9.5 7.72 -13.91 C 7.72 -15.10 7.86 -16.50 8.15 -18.13 Z M 19.66 14.72 L 24.70 9.64 L 19.66 4.60 L 14.63 9.64 Z M 19.66 14.72 "/> </g> <g id="ggame-0-3"> <path d="M 3.40 -14.96 C 3.93 -15.06 4.55 -15.16 5.37 -15.30 C 6.28 -13 7.38 -10.93 8.68 -9.16 C 6.57 -9.06 4.36 -9.06 2.30 -9.06 L 0 -7.10 L 0 0 C 4.03 0 8.01 -0.48 10.83 -1.82 L 14.67 -4.89 C 18.37 -1.05 22.40 0 28.20 0 C 29.98 0 30.55 -0.71 30.55 -2.16 L 30.55 -9.06 L 22.35 -9.06 C 22.21 -9.06 22.11 -9.06 21.97 -9.06 C 25.57 -11.60 27.05 -14.39 27.05 -16.93 C 27.05 -22.25 20.48 -23.89 14.29 -23.89 C 10.45 -23.89 7.57 -23.26 2.54 -21.97 Z M 12.47 -13.96 L 11.46 -15.97 C 12.23 -15.97 13 -16.02 13.71 -16.02 C 17.65 -16.02 21.30 -15.58 21.30 -14.05 C 21.30 -12.76 18.70 -11.27 15.73 -10.17 C 14.48 -10.89 13.43 -12.03 12.47 -13.96 Z M 12.47 -13.96 "/> </g> <g id="ggame-0-4"> <path d="M 2.30 -9.06 C 0.81 -9.06 0 -8.25 0 -6.76 L 0 0 C 8.73 0 11.22 -6.28 11.22 -15.01 L 11.22 -36.26 L 4.50 -36.26 L 4.50 -11.46 C 4.50 -9.73 3.74 -9.06 2.30 -9.06 Z M 2.30 -9.06 "/> </g> <g id="ggame-1-0"> <path d="M 9.59 0 L 9.59 -36.26 L 2.87 -36.26 L 2.87 0 Z M 9.59 0 "/> </g> <g id="ggame-1-1"> <path d="M 15.30 -28.35 L 10.07 -22.5 L 18.99 -13.38 C 19.71 -12.66 20.00 -12.03 20.00 -11.51 C 20.00 -9.69 16.21 -9.06 12.61 -9.06 C 8.20 -9.06 6.76 -10.02 6.76 -13.04 L 1.00 -13.04 C 0.76 -7.10 1.63 0 11.94 0 C 21.25 0 25.85 -5.80 25.85 -11.94 C 25.85 -15.16 24.60 -18.42 22.16 -21.05 Z M 15.30 -32.18 L 20.33 -37.27 L 15.30 -42.31 L 10.26 -37.27 Z M 15.30 -32.18 "/> </g> <g id="ggame-1-2"> <path d="M 4.55 11.51 C 20.24 11.51 23.60 0.43 23.60 -7.96 C 23.60 -17.84 18.90 -23.83 11.94 -23.83 C 6.18 -23.83 1.43 -19.71 1.43 -12.18 C 1.43 -5.37 5.27 -2.25 9.64 -2.25 C 11.56 -2.25 13.33 -2.87 15.39 -4.26 L 17.50 -9.83 C 17.75 -9.01 17.84 -8.05 17.84 -7.05 C 17.84 -1.87 14.96 3.59 3.88 3.59 L 2.10 3.59 L 2.10 11.51 Z M 11.32 -10.41 C 9.06 -10.41 6.71 -11.12 6.71 -13 C 6.71 -14.72 8.77 -15.68 10.74 -15.68 C 13.23 -15.68 16.02 -14.15 17.22 -10.79 C 15.73 -10.60 13.76 -10.41 11.32 -10.41 Z M 11.32 -10.41 "/> </g> <g id="ggame-1-3"> </g> </g> </defs> <g fill="currentColor" > <use xlink:href="#ggame-0-0" x="6.78" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-1" x="20.69" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-0" x="48.08" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-1" x="60.55" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-2" x="88.28" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-3" x="113.32" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-2" x="125.27" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-3" x="170.79" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-4" x="199.05" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-0" x="212.43" y="50.96"/> </g> </svg> <span class="sr">العب وذاكر</span></span>
       <span class="tr-d">مغامرة مراحل: كل مرحلة لعبة، والأسئلة من التجميعات</span>
-      <span class="tr-chips"><i>البالونات</i><i>صح أو غلط</i><i>الزعيم</i></span>
+      <span class="tr-chips"><i>سباق السكة</i><i>البالونات</i><i>صح أو غلط</i><i>الزعيم</i></span>
       <span class="tr-n">12 مرحلة لكل مادة · اجمع النجوم والكوينز</span>
     </button>
   </section>
@@ -861,12 +872,13 @@ if(inClaude){Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u]
 // ---------- boot
 // ---------- game: مغامرة المراحل (كل مرحلة لعبة، والأسئلة من البنك)
 const GW={ql:{n:'اللفظي',c:'var(--math)'},qk:{n:'الكمي',c:'var(--phys)'},bio:{n:'الأحياء',c:'var(--bio)'},chem:{n:'الكيمياء',c:'var(--chem)'},phys:{n:'الفيزياء',c:'var(--phys)'},math:{n:'الرياضيات',c:'var(--math)'}};
-const GSEQ=['b','t','b','t','b','k','t','b','t','b','t','K'],GNS=GSEQ.length;
-const GN={b:'البالونات',t:'صح أو غلط',k:'الحارس',K:'الزعيم'};
-const GHOW={b:'الإجابات بالونات تطير لفوق. افقع الإجابة الصح قبل ما تطير.',t:'تطلع لك جملة فيها سؤال وإجابة. اسحبها يمين إذا الإجابة صح، ويسار إذا غلط.',k:'جاوب صح عشان تضرب الحارس. معك 3 قلوب، وكل غلطة تاخذ قلب.',K:'الزعيم أقوى وأسئلته أكثر. معك 3 قلوب بس.'};
+const GSEQ=['b','t','r','b','t','k','r','b','t','r','b','K'],GNS=GSEQ.length;
+const GN={r:'سباق السكة',b:'البالونات',t:'صح أو غلط',k:'الحارس',K:'الزعيم'};
+const GHOW={r:'جري على السكة! اقرا السؤال، وادخل البوابة اللي عليها حرف الإجابة الصح. اسحب يمين ويسار تغيّر المسار، ولفوق تنط فوق الحواجز، وانتبه من القطارات.',b:'الإجابات بالونات تطير لفوق. افقع الإجابة الصح قبل ما تطير.',t:'تطلع لك جملة فيها سؤال وإجابة. اسحبها يمين إذا الإجابة صح، ويسار إذا غلط.',k:'جاوب صح عشان تضرب الحارس. معك 3 قلوب، وكل غلطة تاخذ قلب.',K:'الزعيم أقوى وأسئلته أكثر. معك 3 قلوب بس.'};
 const STAR=on=>`<svg viewBox="0 0 24 24" class="${on?'on':''}"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z" fill="${on?'#ffd23f':'var(--line)'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 const HEART=on=>`<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.5 8.2 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.7 4.5 6.9-1.8 4.5-9.3 9.1-9.3 9.1z" fill="${on?'#ff5c9e':'var(--line)'}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 const GIC={b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16l-1 2h2zM12 18c0 2-2 2-2 4"/></svg>',
+ r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 20l-2 2M15 20l2 2M9 13h.01M15 13h.01"/></svg>',
  t:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3 3 5-6M14 8l7 7M21 8l-7 7"/></svg>'};
 const MON=(c,big)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 ${big?30:38}l8-22 10 18M80 ${big?30:38}l-8-22-10 18" fill="${c}" stroke="#171a3a" stroke-width="4" stroke-linejoin="round"/><rect x="12" y="28" width="76" height="62" rx="30" fill="${c}" stroke="#171a3a" stroke-width="4"/><circle cx="36" cy="54" r="9" fill="#fff" stroke="#171a3a" stroke-width="3"/><circle cx="64" cy="54" r="9" fill="#fff" stroke="#171a3a" stroke-width="3"/><circle cx="38" cy="56" r="4" fill="#171a3a"/><circle cx="62" cy="56" r="4" fill="#171a3a"/><path d="M30 42l12 5M70 42l-12 5" stroke="#171a3a" stroke-width="4" stroke-linecap="round"/><path d="M38 74q12 -8 24 0" fill="none" stroke="#171a3a" stroke-width="4" stroke-linecap="round"/>${big?'<path d="M30 28l6-12 8 9 6-12 6 12 8-9 6 12z" fill="#ffd23f" stroke="#171a3a" stroke-width="3" stroke-linejoin="round"/>':''}</svg>`;
 st.gm=st.gm||{};let gW=st.gmw||'ql',G=null;
@@ -923,9 +935,107 @@ function gIntro(s){const t=GSEQ[s];if(!(gW[0]==='q'?Object.keys(QB).length:B.len
   gUI(true);gBind();$('gGo').onclick=()=>gStart(s);$('gGo').focus()}
 
 function gStart(s){gStop();const t=GSEQ[s];const ids=gPool(gW);if(ids.length<8)return toast('ما فيه أسئلة كفاية هنا');
-  G={w:gW,s,t,ids:ids.slice(0,t==='t'?8:t==='b'?6:t==='k'?14:18),i:0,res:[],xp:0,wrong:[],hearts:3,hp:t==='K'?7:5,dead:false};G.hpMax=G.hp;
+  G={w:gW,s,t,ids:ids.slice(0,t==='t'?8:t==='b'?6:t==='r'?30:t==='k'?14:18),i:0,res:[],xp:0,wrong:[],hearts:3,hp:t==='K'?7:5,dead:false};G.hpMax=G.hp;
   ev('game:'+gW+'-'+(s+1));gUI(true);SFX.play('start');window.scrollTo(0,0);
-  if(t==='b')gBalloon();else if(t==='t')gTF();else gBoss()}
+  if(t==='b')gBalloon();else if(t==='t')gTF();else if(t==='r')gRun();else gBoss()}
+// ---------- سباق السكة: جري بين 3 مسارات، نط فوق الحواجز، وادخل بوابة الإجابة الصح
+const gPlain=t=>String(t).replace(/[⟪⟫]/g,'').replace(/\^\{([^}]*)\}/g,'^$1');
+const gRunOk=q=>gOk(q)&&q.o.every(o=>!/[⟦]/.test(o)&&String(o).length<34);
+function gRun(){
+  const ids=G.ids.filter(id=>gRunOk(Q(id)));if(ids.length<4){G.ids=G.ids.slice(0,6);return gBalloon()}G.ids=ids.slice(0,8);
+  $('gbody').innerHTML=gTop('سباق السكة',`<span class="hearts" id="rH">${[0,1,2].map(k=>HEART(k<G.hearts)).join('')}</span>`)+
+   `<div class="gq rq" id="rQ"></div><div class="rchips" id="rC"></div><div class="rwrap"><canvas id="rCv" aria-label="لعبة الجري: اسحب يمين ويسار لتغيير المسار، ولفوق للنط"></canvas><div class="rhud"><span id="rSc">0</span><span id="rCo">${COIN}<b>0</b></span></div><div class="rgo" id="rGo" hidden></div></div>
+   <div class="rbtns"><button id="rL" aria-label="يسار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="rU" aria-label="نط"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button><button id="rR" aria-label="يمين"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+   <p class="tfhint">اسحب يمين ويسار عشان تغيّر المسار، ولفوق عشان تنط</p>`;
+  gBind();
+  const cv=$('rCv'),cx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);let W,H;
+  const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};size();
+  const ZM=70,D=7,HZ=()=>H*.22,BOT=()=>H*1.0;
+  const proj=(lane,z)=>{const k=D/(D+Math.max(-D+.5,z)),y=HZ()+(BOT()-HZ())*k,half=W*.62*k+W*.05*(1-k);return{x:W/2+lane*half*.66,y,k,half}};
+  const R={lane:0,lx:0,jy:0,jv:0,objs:[],coins:0,score:0,t:0,spd:15+G.s*.9,qi:-1,gateAt:0,inv:0,shake:0,phase:0,dead:false,last:performance.now(),nextObs:1.2,fx:[]};G.R=R;
+  const LET=['أ','ب','ج'],GC=['#ffd23f','#5cc8ff','#ff7ab3'];
+  function nextQ(){R.qi++;if(R.qi>=G.ids.length||G.hearts<=0)return end();
+    const id=G.ids[R.qi],q=Q(id),wrong=shuffle([0,1,2,3].filter(k=>k!==q.a)).slice(0,2),opts=shuffle([q.a,...wrong]);R.q={id,q,opts};
+    $('rQ').innerHTML=`<span class="gk">${q.sec||GW[G.w].n} · ${R.qi+1} من ${G.ids.length}</span>${fmtT(q.q)}`;
+    $('rC').innerHTML=opts.map((k,j)=>`<span style="--gc:${GC[j]}"><b>${LET[j]}</b>${fmtT(q.o[k])}</span>`).join('');
+    const lead=Math.max(5.2,8.5-G.s*.25);R.objs.push({t:'gate',z:R.spd*lead,opts});R.gateZ=R.spd*lead}
+  function spawnObs(){const g=R.objs.find(o=>o.t==='gate'&&!o.done);const z=ZM;if(g&&z>g.z-22&&z<g.z+8)return;
+    const used=new Set(R.objs.filter(o=>o.t!=='coin'&&Math.abs(o.z-z)<8).map(o=>o.lane));const free=[-1,0,1].filter(l=>!used.has(l));if(free.length<2)return;
+    const lane=free[Math.floor(Math.random()*free.length)],r=Math.random();
+    if(r<.45)R.objs.push({t:'train',lane,z,len:9,c:Math.random()<.5?'#2b3bff':'#ff5c9e'});else if(r<.8)R.objs.push({t:'bar',lane,z});
+    else{for(let i=0;i<5;i++)R.objs.push({t:'coin',lane,z:z+i*2.2})}
+    if(Math.random()<.35){const l2=free.filter(l=>l!==lane)[0];if(l2!=null)for(let i=0;i<4;i++)R.objs.push({t:'coin',lane:l2,z:z+i*2.2})}}
+  function move(d){if(R.dead)return;const n=Math.max(-1,Math.min(1,R.lane+d));if(n!==R.lane){R.lane=n;SFX.play('tick')}}
+  function jump(){if(R.dead||R.jy>0.01)return;R.jv=9.5;SFX.play('swipe')}
+  function hurt(msg){if(R.inv>0)return;R.inv=1.4;R.shake=.35;G.hearts--;SFX.play('hurt');SFX.buzz([60,40,60]);$('rH').innerHTML=[0,1,2].map(k=>HEART(k<G.hearts)).join('');gFb(false,msg);if(G.hearts<=0)setTimeout(end,700)}
+  function gate(o){const j=[-1,0,1].indexOf(R.lane),k=o.opts[j],ok=k===R.q.q.a;gAnswer(R.q.id,ok,k);
+    if(ok){SFX.play('ok');R.score+=100;R.fx.push({t:'txt',s:'+10',life:1});gFb(true,'صح عليك! +10')}
+    else{SFX.play('bad');SFX.buzz(60);G.hearts--;R.shake=.35;$('rH').innerHTML=[0,1,2].map(k=>HEART(k<G.hearts)).join('');gFb(false,'دخلت بوابة غلط، خسرت قلب','الصحيحة: '+fmtT(R.q.q.o[R.q.q.a]))}
+    if(G.hearts<=0)return setTimeout(end,900);R.spd+=.6;setTimeout(()=>{if(!R.dead&&!G.dead)nextQ()},700)}
+  function end(){if(R.dead)return;R.dead=true;cancelAnimationFrame(G.raf);removeEventListener('keydown',key);G.res=G.res.length?G.res:[false];setTimeout(gEnd,300)}
+  // تحكم
+  let sx=null,sy=null;cv.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24){move(e.clientX<cv.getBoundingClientRect().left+W/2?-1:1);return}if(Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1);else if(dy<0)jump()});
+  const key=e=>{if(G.dead||R.dead){removeEventListener('keydown',key);return}if(e.key==='ArrowLeft')move(-1);else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowUp'||e.key===' ')jump();else return;e.preventDefault()};addEventListener('keydown',key);
+  $('rL').onclick=()=>move(-1);$('rR').onclick=()=>move(1);$('rU').onclick=jump;
+  // رسم
+  function rr(x,y,w,h,r){cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,w,h,Math.max(0,r));else cx.rect(x,y,w,h)}
+  function draw(){const hz=HZ(),ink=getComputedStyle(document.body).getPropertyValue('--ink').trim()||'#171a3a';
+    cx.save();if(R.shake>0&&!RM.matches)cx.translate((Math.random()-.5)*12*R.shake/.35,(Math.random()-.5)*8*R.shake/.35);
+    let g=cx.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#7fd3ff');g.addColorStop(1,'#ffe9b8');cx.fillStyle=g;cx.fillRect(-20,-20,W+40,hz+20);
+    // جبال بعيدة
+    cx.fillStyle='#b9a8ff';cx.beginPath();cx.moveTo(-20,hz);for(let i=0;i<=8;i++)cx.lineTo(i*W/8,hz-(i%2?H*.08:H*.03));cx.lineTo(W+20,hz);cx.fill();
+    cx.fillStyle='#f2d59a';cx.fillRect(-20,hz,W+40,H);
+    const a=proj(-1.5,ZM),b=proj(1.5,ZM),c=proj(1.5,-1),d=proj(-1.5,-1);
+    cx.fillStyle='#8a8fb0';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.lineTo(c.x,c.y);cx.lineTo(d.x,d.y);cx.fill();
+    // فلنكات تتحرك
+    cx.strokeStyle='#6d5a43';for(let z=(-R.phase%3)+0;z<ZM;z+=3){const p1=proj(-1.5,z),p2=proj(1.5,z);cx.lineWidth=Math.max(1,6*p1.k);cx.beginPath();cx.moveTo(p1.x,p1.y);cx.lineTo(p2.x,p2.y);cx.stroke()}
+    // قضبان
+    cx.strokeStyle='#e9ecf7';[-1,0,1].forEach(l=>[-.32,.32].forEach(o=>{const p=proj(l+o,ZM),q=proj(l+o,-1);cx.lineWidth=3;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}));
+    // الأشياء من البعيد للقريب
+    const os=[...R.objs].sort((x,y)=>y.z-x.z);
+    for(const o of os){if(o.z>ZM||o.z<-3)continue;
+      if(o.t==='gate'){o.opts.forEach((_,j)=>{const l=j-1,p=proj(l,o.z),w=p.half*.6,h=w*1.25;
+        cx.fillStyle=GC[j];cx.strokeStyle='#171a3a';cx.lineWidth=Math.max(1.5,4*p.k);rr(p.x-w/2,p.y-h,w,h*.22,6*p.k);cx.fill();cx.stroke();
+        cx.fillRect(p.x-w/2,p.y-h,w*.1,h);cx.strokeRect(p.x-w/2,p.y-h,w*.1,h);cx.fillRect(p.x+w/2-w*.1,p.y-h,w*.1,h);cx.strokeRect(p.x+w/2-w*.1,p.y-h,w*.1,h);
+        cx.fillStyle='#171a3a';cx.font=`800 ${Math.max(10,h*.2)}px "Readex Pro",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(LET[j],p.x,p.y-h*.89)});continue}
+      const p=proj(o.lane,o.z);
+      if(o.t==='coin'){const r=Math.max(2,p.half*.07);cx.fillStyle='#ffd23f';cx.strokeStyle='#7a5800';cx.lineWidth=Math.max(1,2*p.k);cx.beginPath();cx.ellipse(p.x,p.y-r*2.2,r*Math.abs(Math.cos(R.t*5+o.z)),r,0,0,7);cx.fill();cx.stroke()}
+      else if(o.t==='bar'){const w=p.half*.56,h=w*.32;cx.fillStyle='#ffd23f';cx.strokeStyle='#171a3a';cx.lineWidth=Math.max(1.5,3*p.k);rr(p.x-w/2,p.y-h*1.4,w,h,4*p.k);cx.fill();cx.stroke();
+        cx.fillStyle='#171a3a';for(let i=0;i<4;i++){cx.beginPath();cx.moveTo(p.x-w/2+i*w/4+w/16,p.y-h*.4);cx.lineTo(p.x-w/2+i*w/4+w/8+w/16,p.y-h*1.4);cx.lineTo(p.x-w/2+i*w/4+w/4,p.y-h*1.4);cx.lineTo(p.x-w/2+i*w/4+w/8,p.y-h*.4);cx.fill()}
+        cx.fillRect(p.x-w/2+w*.06,p.y-h*.4,w*.06,h*.4);cx.fillRect(p.x+w/2-w*.12,p.y-h*.4,w*.06,h*.4)}
+      else if(o.t==='train'){const pb=proj(o.lane,o.z+o.len),w=p.half*.6,h=w*1.15,wb=pb.half*.6,hb=wb*1.15;
+        cx.fillStyle=o.c;cx.strokeStyle='#171a3a';cx.lineWidth=Math.max(1.5,3*p.k);
+        cx.beginPath();cx.moveTo(p.x-w/2,p.y-h);cx.lineTo(pb.x-wb/2,pb.y-hb);cx.lineTo(pb.x+wb/2,pb.y-hb);cx.lineTo(p.x+w/2,p.y-h);cx.closePath();cx.fill();cx.stroke();
+        rr(p.x-w/2,p.y-h,w,h,8*p.k);cx.fill();cx.stroke();
+        cx.fillStyle='#dff3ff';rr(p.x-w*.36,p.y-h*.86,w*.72,h*.32,5*p.k);cx.fill();cx.stroke();
+        cx.fillStyle='#ffd23f';[-.28,.28].forEach(o2=>{cx.beginPath();cx.arc(p.x+w*o2,p.y-h*.25,w*.07,0,7);cx.fill();cx.stroke()})}}
+    // اللاعب
+    const pp=proj(R.lx,0),s=pp.half*.36,jy=R.jy*H*.035,run=Math.sin(R.t*16);
+    cx.fillStyle='rgba(0,0,0,.18)';cx.beginPath();cx.ellipse(pp.x,pp.y-4,s*.5*(1-R.jy*.04),s*.14,0,0,7);cx.fill();
+    if(!(R.inv>0&&Math.floor(R.t*12)%2)){const bx=pp.x,by=pp.y-8-jy;cx.strokeStyle='#171a3a';cx.lineWidth=3;
+      cx.fillStyle='#171a3a';[[-1,run],[1,-run]].forEach(([sd,ph])=>{rr(bx+sd*s*.16-s*.08,by-s*.55+(R.jy>0.05?0:ph*s*.08),s*.16,s*.5,4);cx.fill()});
+      cx.fillStyle='#3be8b0';rr(bx-s*.32,by-s*1.25,s*.64,s*.75,s*.18);cx.fill();cx.stroke();
+      cx.fillStyle='#ffd23f';rr(bx-s*.3,by-s*1.12,s*.6,s*.32,s*.1);cx.fill();cx.stroke();
+      cx.fillStyle='#e0a96d';cx.beginPath();cx.arc(bx,by-s*1.48,s*.26,0,7);cx.fill();cx.stroke();
+      cx.fillStyle='#2b3bff';cx.beginPath();cx.arc(bx,by-s*1.55,s*.27,Math.PI,0);cx.fill();cx.stroke();rr(bx-s*.08,by-s*1.6,s*.4,s*.09,3);cx.fill()}
+    // تأثيرات
+    R.fx.forEach(f=>{cx.globalAlpha=Math.max(0,f.life);cx.fillStyle='#0b8a62';cx.font='800 30px "Readex Pro",sans-serif';cx.textAlign='center';cx.fillText(f.s,pp.x,pp.y-s*2.2-(1-f.life)*40)});cx.globalAlpha=1;
+    cx.restore()}
+  function step(now){if(G.dead||R.dead)return;const dt=Math.min(.05,(now-R.last)/1000);R.last=now;R.t+=dt;
+    if(cv.clientWidth!==W||cv.clientHeight!==H)size();
+    R.lx+=(R.lane-R.lx)*Math.min(1,dt*14);R.jv-=26*dt;R.jy=Math.max(0,R.jy+R.jv*dt);if(R.jy===0)R.jv=0;
+    R.inv=Math.max(0,R.inv-dt);R.shake=Math.max(0,R.shake-dt);R.fx.forEach(f=>f.life-=dt*1.2);R.fx=R.fx.filter(f=>f.life>0);
+    const dz=R.spd*dt;R.phase+=dz;R.score+=dz*.5;R.nextObs-=dt;if(R.nextObs<=0){spawnObs();R.nextObs=Math.max(.55,1.25-G.s*.05)*(.7+Math.random()*.6)}
+    for(const o of R.objs){const z0=o.z;o.z-=dz;
+      if(o.t==='gate'&&z0>0&&o.z<=0){gate(o);o.done=1}
+      else if(o.t==='coin'&&!o.done&&Math.abs(o.z)<1&&o.lane===R.lane&&R.jy<2.2){o.done=1;R.coins++;SFX.play('tick');$('rCo').querySelector('b').textContent=R.coins}
+      else if(o.t==='bar'&&!o.hit&&Math.abs(o.z)<.8&&o.lane===R.lane&&R.jy<1.1){o.hit=1;hurt('اصطدمت بالحاجز! انط لفوق')}
+      else if(o.t==='train'&&!o.hit&&o.z<.6&&o.z+o.len>-.4&&Math.abs(R.lx-o.lane)<.5){o.hit=1;hurt('صدمت القطار! غيّر مسارك')}}
+    R.objs=R.objs.filter(o=>o.z+(o.len||0)>-4&&!(o.t==='coin'&&o.done));$('rSc').textContent=Math.floor(R.score);
+    draw();G.raf=requestAnimationFrame(step)}
+  nextQ();G.raf=requestAnimationFrame(step)}
+
 let gLastTick=0;function gTick(ms){const s=Math.ceil(ms/1000);if(ms>0&&s<=3&&s!==gLastTick){gLastTick=s;SFX.play('tick')}if(s>3)gLastTick=0}
 function gAnswer(id,ok,k){const q=Q(id);G.res.push(ok);if(!ok)G.wrong.push(id);ev('ans:'+(q.s||'x'));if(ok)ev('ok:'+(q.s||'x'));record(id,ok,0);if(ok)G.xp+=10}
 
@@ -997,12 +1107,12 @@ function gBoss(){if(G.dead)return;if(G.hp<=0||G.hearts<=0||G.i>=G.ids.length)ret
 
 // ---------- النهاية
 function gEnd(){const s=G.s,t=G.t,n=G.res.length,ok=G.res.filter(Boolean).length;let stars;
-  if(t==='k'||t==='K')stars=G.hp<=0?Math.max(1,G.hearts):0;else{const r=n?ok/n:0;stars=r>=.9?3:r>=.7?2:r>=.5?1:0}
+  if(t==='k'||t==='K')stars=G.hp<=0?Math.max(1,G.hearts):0;else{const r=t==='r'?ok/Math.max(1,G.ids.length):n?ok/n:0;stars=r>=.9?3:r>=.7?2:r>=.5?1:0}
   const S=gStars(G.w),prev=S[s],gain=Math.max(0,stars-prev);if(stars>prev){S[s]=stars;st.gm[G.w]=S}
   const bonus=gain*10;if(bonus){st.xp+=bonus;queueSync()}save();ev('gwin:'+G.w+'-'+(s+1)+'-'+stars);
   const next=s+1<GNS&&S[s]>0;const boss=t==='k'||t==='K';
   const title=stars===3?'مرحلة كاملة!':stars?'عديتها!':boss?'غلبك هالمرة':'قربت!';
-  const sub=boss?(stars?`هزمته وباقي معك ${G.hearts} ${G.hearts===1?'قلب':'قلوب'}`:'خلصت قلوبك قبل ما تهزمه'):`جاوبت ${ok} من ${n} صح`;
+  const sub=t==='r'?(G.hearts>0?`جاوبت ${ok} من ${G.ids.length} صح`:`خلصت قلوبك · جاوبت ${ok} من ${G.ids.length} صح`):boss?(stars?`هزمته وباقي معك ${G.hearts} ${G.hearts===1?'قلب':'قلوب'}`:'خلصت قلوبك قبل ما تهزمه'):`جاوبت ${ok} من ${n} صح`;
   const W=[...new Set(G.wrong)].slice(0,5);
   $('gbody').innerHTML=gTop(`المرحلة ${s+1} · ${GN[t]}`)+`<div class="gend"><div class="bigstars">${[0,1,2].map(k=>STAR(k<stars)).join('')}</div><h2 class="disp">${title}</h2><p>${sub}${G.xp+bonus?` · +${G.xp+bonus} كوينز`:''}${gain?` (منها ${bonus} مكافأة نجوم)`:''}</p>
    ${next?`<button class="cta" id="gNext">المرحلة ${s+2}: ${GN[GSEQ[s+1]]}</button>`:''}<button class="cta${next?' ghost':''}" id="gAgain">${stars?'العبها مرة ثانية':'حاول مرة ثانية'}</button><button class="cta ghost" id="gMap">الخريطة</button>
