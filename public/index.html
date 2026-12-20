@@ -286,6 +286,16 @@ button.pill{cursor:pointer;font:inherit;font-weight:600;color:var(--ink)}
 .dmg{position:absolute;font:800 26px "Readex Pro";color:var(--badd);pointer-events:none;animation:gUp .7s var(--ease-out) forwards}
 @keyframes gUp{to{transform:translateY(-40px);opacity:0}}
 /* end */
+.balloon.good{background:var(--ok)!important;color:#171a3a;scale:1.12;z-index:3;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--okd)}
+.balloon.good .bl{background:var(--okd);font-size:16px}.balloon.miss .bl{background:#fff;color:var(--badd);font-size:16px}
+.balloon.fade{opacity:.25}
+.gfb{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 14px;border-radius:16px;border:2.5px solid var(--ink);font-size:17px;animation:gFbIn .22s var(--ease-out)}
+.gfb.y{background:var(--ok);color:#171a3a}.gfb.n{background:var(--bad);color:#fff}
+.gfb .gfi{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;color:#171a3a;display:grid;place-items:center;font:800 22px "Readex Pro"}
+.gfb.n .gfi{color:var(--badd)}.gfb b{display:block;font:800 19px "Readex Pro"}.gfb small{display:block;font-size:15px;font-weight:600;margin-top:2px}
+@keyframes gFbIn{from{transform:translateY(-8px) scale(.96);opacity:0}}
+.gtop .gsnd{flex:none}.gtop .gsnd svg{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.gfb{animation:none}}
 .gend{text-align:center;padding:24px 8px}
 .gend .bigstars{display:flex;justify-content:center;gap:6px;margin:10px 0 16px}
 .gend .bigstars svg{width:64px;height:64px;opacity:.25;transform:scale(.6)}
@@ -860,13 +870,34 @@ const GIC={b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
  t:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3 3 5-6M14 8l7 7M21 8l-7 7"/></svg>'};
 const MON=(c,big)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 ${big?30:38}l8-22 10 18M80 ${big?30:38}l-8-22-10 18" fill="${c}" stroke="#171a3a" stroke-width="4" stroke-linejoin="round"/><rect x="12" y="28" width="76" height="62" rx="30" fill="${c}" stroke="#171a3a" stroke-width="4"/><circle cx="36" cy="54" r="9" fill="#fff" stroke="#171a3a" stroke-width="3"/><circle cx="64" cy="54" r="9" fill="#fff" stroke="#171a3a" stroke-width="3"/><circle cx="38" cy="56" r="4" fill="#171a3a"/><circle cx="62" cy="56" r="4" fill="#171a3a"/><path d="M30 42l12 5M70 42l-12 5" stroke="#171a3a" stroke-width="4" stroke-linecap="round"/><path d="M38 74q12 -8 24 0" fill="none" stroke="#171a3a" stroke-width="4" stroke-linecap="round"/>${big?'<path d="M30 28l6-12 8 9 6-12 6 12 8-9 6 12z" fill="#ffd23f" stroke="#171a3a" stroke-width="3" stroke-linejoin="round"/>':''}</svg>`;
 st.gm=st.gm||{};let gW=st.gmw||'ql',G=null;
+// وضع التجربة: moojez.me/?gtest=1 يفتح كل المراحل على هذا الجهاز بس (و ?gtest=0 يقفله)
+try{const gt=new URLSearchParams(location.search).get('gtest');if(gt==='1')localStorage.setItem('mz-gtest','1');if(gt==='0')localStorage.removeItem('mz-gtest')}catch(e){}
+const gTest=()=>{try{return localStorage.getItem('mz-gtest')==='1'}catch(e){return false}};
+// أصوات اللعب: كلها مولّدة بالمتصفح (WebAudio)، ما فيه ملفات صوت
+const SFX=(()=>{let c=null;const ac=()=>{if(!c){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;c=new C()}if(c.state==='suspended')c.resume();return c};
+  function tone(f,t0,d,type,v,f2){const x=ac();if(!x)return;const t=x.currentTime+t0,o=x.createOscillator(),g=x.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.15,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(x.destination);o.start(t);o.stop(t+d+.03)}
+  function noise(t0,d,v,fr){const x=ac();if(!x)return;const t=x.currentTime+t0,n=Math.floor(x.sampleRate*d),b=x.createBuffer(1,n,x.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);
+    const s=x.createBufferSource(),f=x.createBiquadFilter(),g=x.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=fr||1200;g.gain.value=v||.3;s.connect(f).connect(g).connect(x.destination);s.start(t)}
+  const P={pop(){noise(0,.14,.5,1500);tone(1100,0,.09,'triangle',.12,320)},
+    ok(){tone(660,0,.09,'triangle',.16);tone(880,.07,.09,'triangle',.16);tone(1320,.14,.18,'triangle',.18)},
+    bad(){tone(196,0,.28,'sawtooth',.1,98);tone(207,0,.28,'square',.05,104)},
+    tick(){tone(1250,0,.035,'square',.04)},swipe(){noise(0,.16,.18,2400)},start(){tone(392,0,.1,'triangle',.14);tone(523,.1,.1,'triangle',.14);tone(784,.2,.2,'triangle',.16)},
+    hit(){noise(0,.16,.55,350);tone(160,0,.2,'square',.14,55)},hurt(){tone(330,0,.35,'sawtooth',.12,70)},
+    star(i){tone(988*Math.pow(1.26,i||0),0,.22,'triangle',.18);tone(1976*Math.pow(1.26,i||0),.02,.12,'sine',.05)},
+    win(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.09,i===4?.45:.16,'triangle',.15))},lose(){[392,349,294,262].forEach((f,i)=>tone(f,i*.17,.32,'triangle',.13))}};
+  return{play(n,a){if(st.snd===0)return;try{P[n](a)}catch(e){}},buzz(ms){try{if(st.snd!==0&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}}}})();
+const SNDI=on=>on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 const gStars=w=>{const a=st.gm[w]||[];return Array.from({length:GNS},(_,i)=>a[i]|0)};
 const gOk=q=>q&&q.o&&q.o.length===4&&!q.svg&&!q.osvg&&!q.fimg&&!q.img&&!q.psg&&String(q.q||'').length<170&&q.o.every(o=>String(o).length<46);
 function gPool(w){if(w[0]==='q')return tri(qIds(q=>q.s===w&&gOk(q)));return uniq(tri(B.map((q,i)=>q.s===w&&gOk(q)?i:-1).filter(i=>i>=0)))}
 function gUI(on){document.body.classList.toggle('inround',!!on)}
-function gTop(t,extra){return `<div class="gtop"><button class="x" id="gQuit" aria-label="رجوع للخريطة"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><span class="ttlx">${t}</span>${extra||''}</div>`}
-function gBind(){const x=$('gQuit');if(x)x.onclick=()=>{gStop();drawGMap()}}
-function gStop(){if(G){G.dead=true;cancelAnimationFrame(G.raf);clearInterval(G.iv);clearTimeout(G.to)}gUI(false)}
+function gTop(t,extra){return `<div class="gtop"><button class="x" id="gQuit" aria-label="رجوع للخريطة"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><span class="ttlx">${t}</span>${extra||''}<button class="x gsnd" id="gSnd" aria-label="${st.snd===0?'شغّل الصوت':'اكتم الصوت'}" aria-pressed="${st.snd!==0}">${SNDI(st.snd!==0)}</button></div>`}
+function gBind(){const x=$('gQuit');if(x)x.onclick=()=>{gStop();drawGMap()};const sb=$('gSnd');if(sb)sb.onclick=()=>{st.snd=st.snd===0?1:0;save();sb.innerHTML=SNDI(st.snd!==0);sb.setAttribute('aria-pressed',st.snd!==0);sb.setAttribute('aria-label',st.snd===0?'شغّل الصوت':'اكتم الصوت');if(st.snd)SFX.play('ok')}}
+function gStop(){if(G){G.dead=true;cancelAnimationFrame(G.raf);clearInterval(G.iv);clearTimeout(G.to);clearTimeout(G.to2)}gUI(false)}
+// شريط النتيجة فوق اللعبة: أخضر للصح، وأحمر للغلط مع الإجابة الصحيحة
+function gFb(ok,t,sub){const old=$('gbody').querySelector('.gfb');if(old)old.remove();const d=document.createElement('div');d.className='gfb '+(ok?'y':'n');d.setAttribute('role','status');
+  d.innerHTML=`<span class="gfi">${ok?'✓':'✗'}</span><span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>`;const host=$('gbody').querySelector('.gsky,.gstatic,.tfwrap,.opts');(host||$('gbody')).before(d)}
 
 // ---------- الخريطة
 function drawGMap(){gStop();G=null;const w=gW,S=gStars(w),cur=S.findIndex(s=>!s);
@@ -876,9 +907,9 @@ function drawGMap(){gStop();G=null;const w=gW,S=gStars(w),cur=S.findIndex(s=>!s)
   const road=pts.map((p,i)=>(i?'L':'M')+p[0]*4.2+' '+p[1]).join(' ');
   $('gbody').innerHTML=`<div class="top"><button class="back" id="gBack" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="brand"><svg class="ttl" viewBox="0.00 0.00 228.96 66.96" role="img" aria-hidden="true"> <defs> <g> <g id="ggame-0-0"> <path d="M 13.86 0 C 15.39 0 16.21 -0.81 16.21 -2.35 L 16.21 -9.06 L 15.63 -9.06 C 13.19 -9.06 11.65 -9.64 10.17 -14.91 L 9.21 -18.37 L 2.87 -16.74 C 4.65 -10.60 5.85 -6.76 5.85 -3.35 C 5.85 1.34 3.59 4.31 -3.35 4.31 C -4.03 4.31 -4.70 4.31 -5.37 4.26 L -5.37 11.89 C -4.17 12.03 -2.97 12.13 -1.91 12.13 C 7.19 12.13 10.89 6.47 11.60 -0.67 C 12.23 -0.23 13 0 13.86 0 Z M 13.86 0 "/> </g> <g id="ggame-0-1"> <path d="M 1.43 -9.06 C 0.52 -9.06 0 -8.58 0 -7.62 L 0 0 L 6.62 0 C 13.67 0 20.33 -2.49 20.33 -10.45 C 20.33 -17.03 15.78 -20.00 8.92 -23.64 L 6.57 -24.89 L 26.09 -30.07 L 26.09 -37.51 L 3.98 -31.42 L 3.98 -19.23 L 5.08 -18.66 C 13.23 -14.39 14.58 -11.80 14.58 -10.74 C 14.58 -9.35 12.42 -9.06 6.66 -9.06 Z M 1.43 -9.06 "/> </g> <g id="ggame-0-2"> <path d="M 8.15 -18.13 L 2.63 -19.18 C 1.87 -16.16 1.43 -13.38 1.43 -10.93 C 1.43 -3.59 5.42 0.91 16.78 0.91 C 24.56 0.91 31.46 -1.19 35.64 -2.87 L 36.64 -7.72 C 37.70 -1.53 41.39 0 45.47 0 C 47.01 0 47.82 -0.81 47.82 -2.35 L 47.82 -9.06 C 44.85 -9.06 43.07 -9.44 43.07 -12.51 L 43.07 -17.46 L 36.36 -17.46 L 36.36 -11.56 C 36.36 -10.98 36.36 -10.41 36.41 -9.88 C 31.46 -8.96 24.46 -8.15 18.17 -8.15 C 10.12 -8.15 7.72 -9.5 7.72 -13.91 C 7.72 -15.10 7.86 -16.50 8.15 -18.13 Z M 19.66 14.72 L 24.70 9.64 L 19.66 4.60 L 14.63 9.64 Z M 19.66 14.72 "/> </g> <g id="ggame-0-3"> <path d="M 3.40 -14.96 C 3.93 -15.06 4.55 -15.16 5.37 -15.30 C 6.28 -13 7.38 -10.93 8.68 -9.16 C 6.57 -9.06 4.36 -9.06 2.30 -9.06 L 0 -7.10 L 0 0 C 4.03 0 8.01 -0.48 10.83 -1.82 L 14.67 -4.89 C 18.37 -1.05 22.40 0 28.20 0 C 29.98 0 30.55 -0.71 30.55 -2.16 L 30.55 -9.06 L 22.35 -9.06 C 22.21 -9.06 22.11 -9.06 21.97 -9.06 C 25.57 -11.60 27.05 -14.39 27.05 -16.93 C 27.05 -22.25 20.48 -23.89 14.29 -23.89 C 10.45 -23.89 7.57 -23.26 2.54 -21.97 Z M 12.47 -13.96 L 11.46 -15.97 C 12.23 -15.97 13 -16.02 13.71 -16.02 C 17.65 -16.02 21.30 -15.58 21.30 -14.05 C 21.30 -12.76 18.70 -11.27 15.73 -10.17 C 14.48 -10.89 13.43 -12.03 12.47 -13.96 Z M 12.47 -13.96 "/> </g> <g id="ggame-0-4"> <path d="M 2.30 -9.06 C 0.81 -9.06 0 -8.25 0 -6.76 L 0 0 C 8.73 0 11.22 -6.28 11.22 -15.01 L 11.22 -36.26 L 4.50 -36.26 L 4.50 -11.46 C 4.50 -9.73 3.74 -9.06 2.30 -9.06 Z M 2.30 -9.06 "/> </g> <g id="ggame-1-0"> <path d="M 9.59 0 L 9.59 -36.26 L 2.87 -36.26 L 2.87 0 Z M 9.59 0 "/> </g> <g id="ggame-1-1"> <path d="M 15.30 -28.35 L 10.07 -22.5 L 18.99 -13.38 C 19.71 -12.66 20.00 -12.03 20.00 -11.51 C 20.00 -9.69 16.21 -9.06 12.61 -9.06 C 8.20 -9.06 6.76 -10.02 6.76 -13.04 L 1.00 -13.04 C 0.76 -7.10 1.63 0 11.94 0 C 21.25 0 25.85 -5.80 25.85 -11.94 C 25.85 -15.16 24.60 -18.42 22.16 -21.05 Z M 15.30 -32.18 L 20.33 -37.27 L 15.30 -42.31 L 10.26 -37.27 Z M 15.30 -32.18 "/> </g> <g id="ggame-1-2"> <path d="M 4.55 11.51 C 20.24 11.51 23.60 0.43 23.60 -7.96 C 23.60 -17.84 18.90 -23.83 11.94 -23.83 C 6.18 -23.83 1.43 -19.71 1.43 -12.18 C 1.43 -5.37 5.27 -2.25 9.64 -2.25 C 11.56 -2.25 13.33 -2.87 15.39 -4.26 L 17.50 -9.83 C 17.75 -9.01 17.84 -8.05 17.84 -7.05 C 17.84 -1.87 14.96 3.59 3.88 3.59 L 2.10 3.59 L 2.10 11.51 Z M 11.32 -10.41 C 9.06 -10.41 6.71 -11.12 6.71 -13 C 6.71 -14.72 8.77 -15.68 10.74 -15.68 C 13.23 -15.68 16.02 -14.15 17.22 -10.79 C 15.73 -10.60 13.76 -10.41 11.32 -10.41 Z M 11.32 -10.41 "/> </g> <g id="ggame-1-3"> </g> </g> </defs> <g fill="currentColor" > <use xlink:href="#ggame-0-0" x="6.78" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-1" x="20.69" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-0" x="48.08" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-1" x="60.55" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-2" x="88.28" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-3" x="113.32" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-2" x="125.27" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-3" x="170.79" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-0-4" x="199.05" y="50.96"/> </g> <g fill="currentColor" > <use xlink:href="#ggame-1-0" x="212.43" y="50.96"/> </g> </svg> <span class="sr">العب وذاكر</span></span><span class="pills"><button class="pill" data-go="rank" title="كوينزك">${COIN}<span class="xpv">${fmtC(st.xp)}</span></button></span></div>
    <div class="gworlds" role="group" aria-label="اختر المادة">${Object.keys(GW).map(k=>`<button data-w="${k}" aria-pressed="${k===w}" style="--wc:${GW[k].c}">${GW[k].n}<small>${tot(k)}/${GNS*3}</small></button>`).join('')}</div>
-   <p class="gnote">كل مرحلة لعبة مختلفة، والأسئلة من التجميعات. نجمة وحدة تفتح لك المرحلة اللي بعدها.</p>
+   ${gTest()?'<p class="gnote" style="color:var(--badd);font-weight:700">وضع التجربة: كل المراحل مفتوحة على جهازك بس.</p>':''}<p class="gnote">كل مرحلة لعبة مختلفة، والأسئلة من التجميعات. نجمة وحدة تفتح لك المرحلة اللي بعدها.</p>
    <div class="gmap" style="height:${GNS*H}px;--wc:${GW[w].c}"><svg class="road" viewBox="0 0 420 ${GNS*H}" preserveAspectRatio="none"><path d="${road}" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".5"/></svg>
-   ${GSEQ.map((t,i)=>{const lock=i>0&&!S[i-1],boss=t==='k'||t==='K';
+   ${GSEQ.map((t,i)=>{let lock=i>0&&!S[i-1];if(gTest())lock=false;const boss=t==='k'||t==='K';
      return `<button class="gnode${boss?' boss':''}${lock?' lock':''}${i===cur&&!lock?' cur':''}" data-i="${i}" style="position:absolute;left:${X[i]}%;top:${i*H+48}px;transform:translate(-50%,-${boss?44:36}px)" ${lock?'aria-disabled="true"':''} aria-label="المرحلة ${i+1}: ${GN[t]}${lock?' (مقفلة)':''}">
       <span class="gc">${lock?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>':boss?MON('#ff5c9e',t==='K').replace('<svg','<svg style="width:'+(t==='K'?64:54)+'px;height:auto"'):GIC[t]}</span>
       <span class="gl">${i+1}. ${GN[t]}</span><span class="gs">${[0,1,2].map(k=>STAR(k<S[i])).join('')}</span></button>`}).join('')}</div>`;
@@ -893,8 +924,9 @@ function gIntro(s){const t=GSEQ[s];if(!(gW[0]==='q'?Object.keys(QB).length:B.len
 
 function gStart(s){gStop();const t=GSEQ[s];const ids=gPool(gW);if(ids.length<8)return toast('ما فيه أسئلة كفاية هنا');
   G={w:gW,s,t,ids:ids.slice(0,t==='t'?8:t==='b'?6:t==='k'?14:18),i:0,res:[],xp:0,wrong:[],hearts:3,hp:t==='K'?7:5,dead:false};G.hpMax=G.hp;
-  ev('game:'+gW+'-'+(s+1));gUI(true);window.scrollTo(0,0);
+  ev('game:'+gW+'-'+(s+1));gUI(true);SFX.play('start');window.scrollTo(0,0);
   if(t==='b')gBalloon();else if(t==='t')gTF();else gBoss()}
+let gLastTick=0;function gTick(ms){const s=Math.ceil(ms/1000);if(ms>0&&s<=3&&s!==gLastTick){gLastTick=s;SFX.play('tick')}if(s>3)gLastTick=0}
 function gAnswer(id,ok,k){const q=Q(id);G.res.push(ok);if(!ok)G.wrong.push(id);ev('ans:'+(q.s||'x'));if(ok)ev('ok:'+(q.s||'x'));record(id,ok,0);if(ok)G.xp+=10}
 
 // ---------- لعبة البالونات
@@ -905,14 +937,18 @@ function gBalloon(){if(G.dead)return;if(G.i>=G.ids.length)return gEnd();
    q.o.map((o,k)=>`<button class="balloon" data-k="${k}" style="--bc:${BC[k]}"><span class="bl">${L[k]}</span>${fmtT(o)}</button>`).join('')+'</div>';
   gBind();const bs=[...$('gbody').querySelectorAll('.balloon')];let done=false;
   const finish=(k)=>{if(done)return;done=true;cancelAnimationFrame(G.raf);clearInterval(G.iv);const ok=k===q.a;gAnswer(id,ok,k);
-    bs.forEach(b=>b.disabled=true);if(k>=0){if(ok)bs[k].classList.add('pop');else bs[k].classList.add('miss')}
-    if(!ok)bs[q.a].classList.add('good');
-    G.to=setTimeout(()=>{G.i++;gBalloon()},ok?520:1500)};
+    bs.forEach(b=>b.disabled=true);bs.forEach((b,j)=>{if(j!==q.a&&j!==k)b.classList.add('fade')});
+    bs[q.a].classList.add('good');bs[q.a].querySelector('.bl').textContent='✓';if(G.vis){const cb=G.vis(q.a);if(cb){cb.el.style.transition='transform .35s cubic-bezier(0.23,1,0.32,1)';cb.el.style.transform=`translateY(${-(cb.H-cb.h)/2}px)`}}if(k>=0&&!ok){bs[k].classList.add('miss');bs[k].querySelector('.bl').textContent='✗'}
+    if(ok){SFX.play('pop');setTimeout(()=>SFX.play('ok'),90)}else{SFX.play('bad');SFX.buzz(60)}
+    gFb(ok,k<0?'خلص الوقت! طارت البالونات':ok?(G.res.slice(-3).every(Boolean)&&G.res.length>2?'نار! 🔥 +10':'صح عليك! +10'):'إجابتك غلط',ok?'':'الصحيحة: '+fmtT(q.o[q.a]));
+    if(ok)G.to=setTimeout(()=>bs[k].classList.add('pop'),450);
+    G.to2=setTimeout(()=>{G.i++;gBalloon()},ok?1100:2100)};
   bs.forEach(b=>b.onclick=()=>finish(+b.dataset.k));
-  if(RM.matches){const t0=Date.now();G.iv=setInterval(()=>{const p=1-(Date.now()-t0)/dur;$('gT').style.transform=`scaleX(${Math.max(0,p)})`;if(p<=0)finish(-1)},100);return}
+  G.vis=null;if(RM.matches){const t0=Date.now();G.iv=setInterval(()=>{const p=1-(Date.now()-t0)/dur;$('gT').style.transform=`scaleX(${Math.max(0,p)})`;if(p<=0)finish(-1)},100);return}
   const sky=$('gSky'),H=sky.clientHeight,col=[[0,1.7],[.35,2.05]].map(shuffle);
   const order=shuffle([0,1,2,3]);const B2=order.map((k,j)=>({el:bs[k],x:j%2?52:2,delay:col[j%2][j>>1]*1000,sp:(.92+Math.random()*.16)*dur}));
   B2.forEach(b=>{b.el.style.left=b.x+'%';b.h=b.el.offsetHeight;b.el.style.transform=`translateY(${b.h+50}px)`});
+  G.vis=k=>{const b=B2.find(b=>+b.el.dataset.k===k);if(!b)return null;const m=/translateY\((-?[\d.]+)px/.exec(b.el.style.transform);const y=m?+m[1]:0;return (y>0||y<-(H-b.h))?{el:b.el,H,h:b.h}:null};
   const t0=performance.now();
   const step=now=>{if(G.dead||done)return;let gone=0;
     B2.forEach(b=>{const p=Math.max(0,(now-t0-b.delay)/b.sp);const y=(b.h+50)-p*(H+b.h*2+60);const tr=`translateY(${y}px) rotate(${Math.sin((now+b.delay)/500)*4}deg)`;b.el.style.transform=tr;b.el.style.setProperty('--t',tr);if(p>=1)gone++;
@@ -928,7 +964,7 @@ function gTF(){if(G.dead)return;if(G.i>=G.ids.length)return gEnd();
    <div class="tfwrap"><div class="tfcard" id="tfC"><span class="stamp y">صح</span><span class="stamp n">غلط</span><div><span class="gk" style="display:block;font-size:13px;color:var(--mute);font-weight:700">${q.sec||GW[G.w].n}</span>${fmtT(q.q)}</div><div class="ga"><small>الإجابة:</small>${fmtT(q.o[cand])}</div></div></div>
    <div class="tfbtns"><button class="y" id="tfY">صح ✓</button><button class="n" id="tfN">غلط ✗</button></div><p class="tfhint">اسحب البطاقة يمين لـ«صح» ويسار لـ«غلط»</p>`;
   gBind();const c=$('tfC'),sy=c.querySelector('.stamp.y'),sn=c.querySelector('.stamp.n');let done=false;
-  const finish=say=>{if(done)return;done=true;clearInterval(G.iv);const ok=say===null?false:say===truth;G.res.push(ok);if(ok){G.xp+=5;st.xp+=5;queueSync();save()}else G.wrong.push(id);ev('tf:'+(ok?'ok':'no'));
+  const finish=say=>{if(done)return;done=true;clearInterval(G.iv);const ok=say===null?false:say===truth;SFX.play('swipe');setTimeout(()=>{SFX.play(ok?'ok':'bad');if(!ok)SFX.buzz(60)},120);G.res.push(ok);if(ok){G.xp+=5;st.xp+=5;queueSync();save()}else G.wrong.push(id);ev('tf:'+(ok?'ok':'no'));
     const dir=say===false?-1:1;if(!RM.matches)c.animate([{transform:c.style.transform||'none'},{transform:`translateX(${dir*140}%) rotate(${dir*18}deg)`,opacity:0}],{duration:300,easing:'cubic-bezier(0.23,1,0.32,1)',fill:'forwards'});else c.style.opacity=0;
     $('tfY').disabled=$('tfN').disabled=true;
     const fb=document.createElement('div');fb.className='gq';fb.style.cssText=`position:absolute;inset:auto 0 0 0;text-align:center;background:${ok?'var(--ok)':'var(--bad)'};color:${ok?'#171a3a':'#fff'}`;
@@ -940,7 +976,7 @@ function gTF(){if(G.dead)return;if(G.i>=G.ids.length)return gEnd();
   c.onpointerdown=e=>{if(done)return;x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
   c.onpointermove=e=>{if(x0===null||done)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;sy.style.opacity=Math.max(0,dx/90);sn.style.opacity=Math.max(0,-dx/90)};
   c.onpointerup=c.onpointercancel=()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>80)finish(dx>0);else{c.style.transition='transform .25s cubic-bezier(0.23,1,0.32,1)';c.style.transform='';sy.style.opacity=sn.style.opacity=0}};
-  const t0=Date.now();G.iv=setInterval(()=>{const p=1-(Date.now()-t0)/dur;const b=$('gT');if(b)b.style.transform=`scaleX(${Math.max(0,p)})`;if(p<=0)finish(null)},100)}
+  const t0=Date.now();G.iv=setInterval(()=>{const p=1-(Date.now()-t0)/dur;const b=$('gT');if(b)b.style.transform=`scaleX(${Math.max(0,p)})`;if(p<=0)finish(null);gTick(p*dur)},100)}
 
 // ---------- الحارس والزعيم
 function gBoss(){if(G.dead)return;if(G.hp<=0||G.hearts<=0||G.i>=G.ids.length)return gEnd();
@@ -952,12 +988,12 @@ function gBoss(){if(G.dead)return;if(G.hp<=0||G.hearts<=0||G.i>=G.ids.length)ret
   gBind();const bs=[...$('gbody').querySelectorAll('.opt')];let done=false;
   const finish=k=>{if(done)return;done=true;clearInterval(G.iv);const ok=k===q.a;gAnswer(id,ok,k);bs.forEach(b=>b.disabled=true);
     if(k>=0)bs[k].classList.add(ok?'ok':'bad');if(!ok)bs[q.a].classList.add('ok');
-    if(ok){G.hp--;$('gHP').style.transform=`scaleX(${G.hp/G.hpMax})`;const m=$('gMon');m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit');
+    if(ok){SFX.play('hit');setTimeout(()=>SFX.play('ok'),120);gFb(true,G.hp>1?'ضربة قوية! -1':'الضربة الأخيرة!');G.hp--;$('gHP').style.transform=`scaleX(${G.hp/G.hpMax})`;const m=$('gMon');m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit');
       const d=document.createElement('span');d.className='dmg';d.textContent='-1';d.style.cssText='left:40px;top:10px';m.parentNode.style.position='relative';m.parentNode.append(d)}
-    else{G.hearts--;const g=$('gbody');g.classList.remove('gshake');void g.offsetWidth;g.classList.add('gshake');$('gbody').querySelector('.hearts').innerHTML=[0,1,2].map(k=>HEART(k<G.hearts)).join('')}
+    else{SFX.play('hurt');SFX.buzz([60,40,60]);gFb(false,k<0?'خلص الوقت، خسرت قلب':'خسرت قلب','الصحيحة: '+fmtT(q.o[q.a]));G.hearts--;const g=$('gbody');g.classList.remove('gshake');void g.offsetWidth;g.classList.add('gshake');$('gbody').querySelector('.hearts').innerHTML=[0,1,2].map(k=>HEART(k<G.hearts)).join('')}
     G.to=setTimeout(()=>{G.i++;gBoss()},ok?650:1500)};
   bs.forEach(b=>b.onclick=()=>finish(+b.dataset.k));
-  const t0=Date.now();G.iv=setInterval(()=>{const p=1-(Date.now()-t0)/dur;const b=$('gT');if(b)b.style.transform=`scaleX(${Math.max(0,p)})`;if(p<=0)finish(-1)},100)}
+  const t0=Date.now();G.iv=setInterval(()=>{const p=1-(Date.now()-t0)/dur;const b=$('gT');if(b)b.style.transform=`scaleX(${Math.max(0,p)})`;if(p<=0)finish(-1);gTick(p*dur)},100)}
 
 // ---------- النهاية
 function gEnd(){const s=G.s,t=G.t,n=G.res.length,ok=G.res.filter(Boolean).length;let stars;
@@ -971,7 +1007,7 @@ function gEnd(){const s=G.s,t=G.t,n=G.res.length,ok=G.res.filter(Boolean).length
   $('gbody').innerHTML=gTop(`المرحلة ${s+1} · ${GN[t]}`)+`<div class="gend"><div class="bigstars">${[0,1,2].map(k=>STAR(k<stars)).join('')}</div><h2 class="disp">${title}</h2><p>${sub}${G.xp+bonus?` · +${G.xp+bonus} كوينز`:''}${gain?` (منها ${bonus} مكافأة نجوم)`:''}</p>
    ${next?`<button class="cta" id="gNext">المرحلة ${s+2}: ${GN[GSEQ[s+1]]}</button>`:''}<button class="cta${next?' ghost':''}" id="gAgain">${stars?'العبها مرة ثانية':'حاول مرة ثانية'}</button><button class="cta ghost" id="gMap">الخريطة</button>
    ${W.length?`<div class="wrongs"><h3>راجع هذي:</h3><ol>${W.map(id=>{const q=Q(id);return `<li>${fmtT(q.q)}<br><b style="color:var(--okd)">${fmtT(q.o[q.a])}</b></li>`}).join('')}</ol></div>`:''}</div>`;
-  gStop();gUI(true);gBind();if(next)$('gNext').onclick=()=>gIntro(s+1);$('gAgain').onclick=()=>gStart(s);$('gMap').onclick=drawGMap;
+  gStop();gUI(true);gBind();if(stars){setTimeout(()=>SFX.play('win'),150);for(let k=0;k<stars;k++)setTimeout(()=>SFX.play('star',k),RM.matches?0:650+k*180)}else SFX.play('lose');if(next)$('gNext').onclick=()=>gIntro(s+1);$('gAgain').onclick=()=>gStart(s);$('gMap').onclick=drawGMap;
   if(!next&&s+1===GNS&&stars)toast('خلّصت الخريطة كاملة! جرّب مادة ثانية')}
 $('goGame').onclick=()=>show('game');
 if(location.hostname==='localhost')Object.assign(window,{mzA:()=>Q(G.ids[G.i]).a,mzSet:o=>{st.gm=o;save();drawGMap()},mzSt:()=>st});
