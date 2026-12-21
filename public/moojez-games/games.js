@@ -34,6 +34,7 @@ function load(n){
 }
 function mount(host,opts){
  if(active)active.stop();
+ if(opts.type==='r'&&window.MoojezRace){const r=window.MoojezRace(host,opts);active=r;return r}
  const {type:t,questions,format=esc,onScore=()=>{},onEnd=()=>{},onQuit=()=>{},onSound=()=>{}}=opts;
  const run=t==='r',boss=t==='k'||t==='K',monster=t==='K'?'king':'guard',tf=t==='t',ball=t==='b';
  const root=document.createElement('div');root.dir='rtl';root.className='mz-game mz-'+t;root.lang='ar';

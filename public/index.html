@@ -421,6 +421,7 @@ html::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;ba
 <!-- moojez-games-v1 -->
 <link rel="stylesheet" href="./moojez-games/games.css">
 <script src="./moojez-games/oasis.js"></script>
+<script src="./moojez-games/race.js"></script>
 <script src="./moojez-games/games.js"></script>
 </head>
 <body>
@@ -946,14 +947,14 @@ function mzEnhancedStart(){
   const m=window.MoojezGames, session=G;
   if(!m||!window.MoojezOasis)return false;
   if(session.t==='r'){
-    const short=session.ids.filter(id=>gRunOk(Q(id)));
-    session.ids=(short.length>=4?short:session.ids).slice(0,8);
+    const tiny=session.ids.filter(id=>gRunOk(Q(id))&&Q(id).o.every(o=>gPlain(o).length<=22)),short=session.ids.filter(id=>gRunOk(Q(id)));
+    session.ids=(tiny.length>=6?tiny:short.length>=4?short:session.ids).slice(0,8);
   }
   const data=session.ids.map(Q);
   if(!data.length||!data.every(q=>q&&q.o?.length===4&&Number.isInteger(q.a)&&q.a>=0&&q.a<4))return false;
   const alive=()=>G===session&&!session.dead;
   const screen=m.mount($('gbody'),{
-    type:session.t,questions:data,subject:GW[session.w].n,format:fmtT,
+    type:session.t,questions:data,subject:GW[session.w].n,format:fmtT,plain:gPlain,
     sound:st.snd!==0,hp:session.hp,timed:mzTimed,
     onSound(enabled){st.snd=enabled?1:0;save()},
     onScore({index,ok,choice,hearts,hp}){
