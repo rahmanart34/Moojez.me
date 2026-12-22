@@ -3,7 +3,7 @@
 'use strict';
 const base=new URL('art/',document.currentScript.src),paths=x=>new URL(x+'.webp',base).href;
 const titles={r:'سباق الواحة',b:'البالونات',t:'صح أو غلط',k:'الحارس',K:'الزعيم'};
-const help={r:'اختر مسار الإجابة، ثم أكّد. بين الأسئلة اسحب يمين أو يسار لتتفادى العوائق، لفوق للقفز ولتحت للانزلاق.',b:'اقرأ السؤال واختر البالون اللي يحمل الإجابة الصحيحة.',t:'هل الإجابة المعروضة صحيحة؟ اسحب البطاقة يمين للصح أو يسار للغلط، أو استخدم الأزرار.',k:'كل إجابة صحيحة تنقص طاقة الحارس. انتبه، معك ثلاثة قلوب.',K:'واجه الزعيم في مرحلتين. أجب صح حتى تنفد طاقته، وحافظ على قلوبك.'};
+const help={r:'اجري واجمع التمر، وتفادى الصناديق والحواجز والجدران. لما تقرب البوابات، اسحب لمسار الإجابة الصح وادخلها.',b:'اقرا السؤال وافقع البالون اللي عليه الإجابة الصح.',t:'الإجابة اللي قدامك صح ولا غلط؟ اسحب البطاقة يمين للصح ويسار للغلط، أو اضغط الأزرار.',k:'كل إجابة صح تنقّص طاقة الحارس، ومعك 3 قلوب.',K:'الزعيم له جولتين. جاوب صح لين تخلص طاقته، ومعك 3 قلوب.'};
 const colors=['#ffd23f','#5cc8ff','#ff7ab3','#3be8b0'];
 const keys=['أ','ب','ج','د'];
 const range=n=>Array.from({length:n},(_,j)=>j);
@@ -124,7 +124,7 @@ function mount(host,opts){
  }
  function race(){
   mode='race';const ob=runner.race(i);
-  tip={crate:'اقفز فوق الصندوق أو غيّر المسار',rail:'انزلق تحت الحاجز أو غيّر المسار',wall:'غيّر مسارك لتفادي الجدار'}[ob];
+  tip={crate:'نط فوق الصندوق أو غيّر مسارك',rail:'تزحلق تحت الحاجز أو غيّر مسارك',wall:'غيّر مسارك لتفادي الجدار'}[ob];
   $('gates').innerHTML='';$('tip').hidden=true;$('tip').textContent=tip;
   $('question').innerHTML=`<small>بين البوابات</small>${tip}`;
   $('controls').innerHTML=[['left','يسار'],['jump','اقفز'],['slide','انزلق'],['right','يمين']].map(([a,b])=>`<button class="mz-action" data-act="${a}">${ico(a)}${b}</button>`).join('');
@@ -144,7 +144,7 @@ function mount(host,opts){
  }
  function balloons(){
   $('field').innerHTML=`<div class="mz-clouds"></div><div class="mz-balloons ${q.o.some(v=>String(v).length>11)?'long':''}">${ids.map((idx,j)=>`<button class="mz-orb" data-opt="${j}" style="--d:${-j*.84}s;--fill:${colors[j]}">${sprite('balloon'+j)}<span dir="auto">${format(q.o[idx])}</span><b>${keys[j]}</b></button>`).join('')}</div>`;
-  $('controls').innerHTML='اضغط على بالون الإجابة الصحيحة'
+  $('controls').innerHTML='اضغط على بالون الإجابة الصح'
  }
  function cards(){
   $('field').innerHTML=`<div class="mz-paper" data-el="paper"><div>${sprite('think')}</div><small>الإجابة المقترحة</small><strong dir="auto">${format(q.o[view])}</strong></div>`;
@@ -197,8 +197,8 @@ function mount(host,opts){
   nextReview=()=>{
    if(boss||ball)sound(ok?'ok':'bad');
    if(terminal&&won&&ok)sound('win');
-   const title=ok?(boss&&hp===0?'هزمت '+titles[t]+'!':streak>2?'ممتاز! '+streak+' متتالية':'صح عليك!')+' <bdi dir="ltr">+'+score+'</bdi>':j<0?'انتهى الوقت':hearts<=0?'انتهت القلوب':'خلّنا نراجعها';
-   const text=`<p>${tf?(truth?'الإجابة المقترحة صحيحة':'الإجابة المقترحة خاطئة')+'<br>':''}الإجابة الصحيحة <b>${format(q.o[q.a])}</b></p>${q.ex?`<div class="mz-reason">${format(q.ex)}</div>`:''}`;
+   const title=ok?(boss&&hp===0?'هزمت '+titles[t]+'!':streak>2?'ممتاز! '+streak+' متتالية':'صح عليك!')+' <bdi dir="ltr">+'+score+'</bdi>':j<0?'خلص الوقت':hearts<=0?'انتهت القلوب':'خلّنا نراجعها';
+   const text=`<p>${tf?(truth?'الإجابة صح':'الإجابة غلط')+'<br>':''}الإجابة الصح <b>${format(q.o[q.a])}</b></p>${q.ex?`<div class="mz-reason">${format(q.ex)}</div>`:''}`;
    review(ok,title,text,terminal)
   }
  }
@@ -219,7 +219,7 @@ function mount(host,opts){
  function start(){
   Promise.all(req.map(load)).then(()=>{
    if(dead)return;if(run)runnerUI();ask();$('exit').onclick=()=>pause(true);if(document.hidden)pause(true);raf=requestAnimationFrame(frame);
-  }).catch(err=>{if(dead)return;console.warn(err);$('question').textContent='تعذّر تحميل الرسومات. جرّب مرة ثانية.';$('field').innerHTML='<button class="mz-primary" data-el="retry">إعادة التحميل</button>';$('retry').onclick=start;$('exit').onclick=quit})
+  }).catch(err=>{if(dead)return;console.warn(err);$('question').textContent='ما قدرت أحمّل الرسومات. جرّب مرة ثانية.';$('field').innerHTML='<button class="mz-primary" data-el="retry">إعادة التحميل</button>';$('retry').onclick=start;$('exit').onclick=quit})
  }
  start();return api
 }
