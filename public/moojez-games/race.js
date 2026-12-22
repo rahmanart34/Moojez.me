@@ -19,13 +19,12 @@ function race(host,opts){
   <button class="mzr-ic" data-k="exit" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
   <span class="mzr-prog" data-k="prog"></span>
   <span class="mzr-gems"><img alt="" src="${G.paths('gem')}"><b data-k="gems">0</b></span>
-  <span class="mzr-hearts" data-k="hearts"></span>
  </div>
  <div class="mzr-stage" data-k="stage">
   <canvas data-k="cv" aria-hidden="true"></canvas>
   <div class="mzr-q" data-k="q" role="status" aria-live="polite"></div>
   <div class="mzr-toast" data-k="toast" aria-live="assertive"></div>
-  <div class="mzr-help" data-k="help">اسحب يمين ويسار عشان تغيّر المسار<br>فوق للقفز، وتحت للتزحلق<br><b>ادخل البوابة اللي فيها الإجابة الصح</b></div>
+  <div class="mzr-help" data-k="help">اسحب يمين ويسار عشان تغيّر المسار<br>فوق للقفز، وتحت للتزحلق<br><b>لما تقرب البوابات يبطّئ كل شي. اختر الإجابة واسحب لفوق</b></div>
   <div class="mzr-pause" data-k="pause" hidden><div><h2>وقفة</h2>
    <button class="mzr-btn pri" data-k="resume">كمّل</button>
    <button class="mzr-btn" data-k="snd"></button>
@@ -62,18 +61,17 @@ function race(host,opts){
  // world
  const ZM=58,D=10;
  const proj=(lane,z)=>{const k=D/(D+Math.max(-D*.6,z)),y=HZ()+(H*.985-HZ())*k,half=W*(.56*k+.035*(1-k));return{x:W/2+lane*half*.6,y,k,half}};
- let t=0,dist=0,spd=0,target=22,phase='intro',phaseT=0,qi=0,objs=[],parts=[],floats=[];
+ let anim=0,t=0,dist=0,spd=0,target=22,phase='intro',phaseT=0,qi=0,objs=[],parts=[],floats=[];
  let lane=0,x=0,jump=0,slide=0,hit=0,inv=0,lean=0,shake=0,flash=0,flashCol='';
  let hearts=3,correct=0,answered=0,gems=0,coins=0,cur=null,dead=false,paused=false,raf=0,prev=0,ended=false,nextSpawn=0,lastLane=0,spawned=0;
  const runLen=i=>i===0?8:11;
 
  function hud(){
   $('prog').textContent=`${Math.min(qi+1,questions.length)} / ${questions.length}`;
-  $('hearts').innerHTML=[0,1,2].map(k=>`<svg viewBox="0 0 26 26" class="${k<hearts?'':'off'}"><path d="M13 23C-7 10 6 -3 13 7C20 -3 33 10 13 23Z"/></svg>`).join('');
   $('gems').textContent=gems;
  }
  function toast(html,kind,ms){const el=$('toast');el.innerHTML=html;el.className='mzr-toast on '+kind;clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='mzr-toast',ms)}
- function setQ(on){const el=$('q');if(on){el.innerHTML=`<small>سؤال ${qi+1} من ${questions.length}</small><div>${format(cur.q.q)}</div>`;el.classList.add('on')}else el.classList.remove('on')}
+ function setQ(on){const el=$('q');if(on){el.innerHTML=`<small>سؤال ${qi+1} من ${questions.length}</small><div>${format(cur.q.q)}</div><em class="mzr-qh">خذ وقتك: اختر مسار الإجابة واسحب لفوق</em>`;el.classList.add('on')}else el.classList.remove('on')}
 
  function spawnRun(){
   // obstacle in a random lane, gems in another
@@ -96,34 +94,35 @@ function race(host,opts){
   const l=Math.round(x);const j=1-l;const good=j===cur.ans;answered++;
   const P=proj(l,0);
   if(good){correct++;coins+=10;sound('ok');burst(P.x,P.y-H*.25,GC[j],26);floats.push({x:P.x,y:P.y-H*.3,txt:'+10',a:1});flash=.35;flashCol='#3be8b066';toast('صح عليك! <b>+10</b>','ok',1100)}
-  else{hearts--;sound('bad');hit=.6;inv=1.4;shake=rm?0:.35;flash=.45;flashCol='#ff5c7a55';toast(`الإجابة الصح: <b>${format(cur.q.o[cur.q.a])}</b>`,'bad',2600)}
+  else{sound('bad');hit=.6;inv=1.4;shake=rm?0:.35;flash=.45;flashCol='#ff5c7a55';toast(`الإجابة الصح: <b>${format(cur.q.o[cur.q.a])}</b>`,'bad',2600)}
   onScore({index:qi,ok:good,choice:cur.ids[j],score:good?10:0,hearts,hp:0,coins});
   setQ(false);qi++;hud();
-  if(hearts<=0||qi>=questions.length){phase='done';phaseT=0}else{phase='run';phaseT=0;spawned=0;nextSpawn=.6}
+  if(qi>=questions.length){phase='done';phaseT=0}else{phase='run';phaseT=0;spawned=0;nextSpawn=.6}
  }
  function burst(px,py,col,n){if(rm)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*220;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s-120,l:.8,c:i%3?col:'#fff6bc',r:2+Math.random()*4})}}
- function crash(){if(inv>0||window.__raceGod)return;hearts--;hit=.6;inv=1.6;shake=rm?0:.3;flash=.35;flashCol='#ff5c7a44';sound('hit');toast('انتبه! خسرت قلب','bad',1200);hud();if(hearts<=0){phase='done';phaseT=0}}
+ function crash(){if(inv>0||window.__raceGod)return;const lost=Math.min(3,gems);gems-=lost;hit=.6;inv=1.6;shake=rm?0:.3;flash=.35;flashCol='#ff5c7a44';sound('hit');toast(lost?`تعثّرت! طاح منك ${lost} تمر`:'تعثّرت! انتبه للعوائق','bad',1200);hud()}
 
  function update(dt){
   t+=dt;phaseT+=dt;
   if(phase==='intro'&&phaseT>3.2){$('help').classList.add('off');phase='run';phaseT=0;nextSpawn=.4}
-  target=phase==='gate'?6.5:phase==='done'?0:phase==='intro'?14:22+qi*.8;
-  spd+=(target-spd)*(1-Math.exp(-(phase==='gate'?2.2:1.6)*dt));
+  const gt0=phase==='gate'&&objs.find(o=>o.t==='gate');if(gt0&&!gt0.go&&gt0.z<19&&!gt0.slow){gt0.slow=true;$('q').classList.add('slow');objs=objs.filter(o=>o.t==='gate')}
+  target=phase==='gate'?(gt0&&gt0.go?26:gt0&&gt0.slow?.7:6.5):phase==='done'?0:phase==='intro'?14:22+qi*.8;
+  spd+=(target-spd)*(1-Math.exp(-(phase==='gate'?3:1.6)*dt));
   const dz=spd*dt;dist+=dz;
   if(phase==='run'){nextSpawn-=dt;if(phaseT<runLen(qi)-1.4&&nextSpawn<=0){spawnRun();nextSpawn=Math.max(.6,.95-qi*.04)+Math.random()*.3}
-   if(phaseT>=runLen(qi)&&!objs.some(o=>o.t!=='gem'&&o.z>ZM*.45))startQuestion()}
+   if(phaseT>=runLen(qi)&&!objs.some(o=>o.t!=='gem'&&o.z>-1))startQuestion()}
   if(phase==='done'&&phaseT>1.4&&!ended){ended=true;finish()}
   // move objects + collisions
   const L=Math.round(x),airborne=jump>.12,low=slide>0;
   for(const o of objs){const before=o.z;o.z-=dz;
    if(before>0&&o.z<=0){
-    if(o.t==='gate'){resolveGate();o.passed=true}
+    if(o.t==='gate'){$('q').classList.remove('slow');resolveGate();o.passed=true}
     else if(o.t==='gem'){if(o.lane===L&&!o.got){o.got=true;gems++;sound('gem');hud();burst(proj(o.lane,0).x,proj(o.lane,0).y-H*.12,'#68dcfc',8)}}
     else if(o.lane===L&&!(o.t==='crate'&&airborne)&&!(o.t==='rail'&&low)&&o.t!=='wall')crash()}
    if(o.t==='wall'&&o.lane===L&&o.z<=0&&o.z+o.len>0)crash()}
   objs=objs.filter(o=>o.z+(o.len||0)>-4&&!o.got);
   // runner
-  x+=(lane-x)*(1-Math.exp(-14*dt));lean+=((lane-x)*.5-lean)*(1-Math.exp(-10*dt));
+  anim+=dt*(5+spd*.55);x+=(lane-x)*(1-Math.exp(-14*dt));lean+=((lane-x)*.5-lean)*(1-Math.exp(-10*dt));
   jump=Math.max(0,jump-dt);slide=Math.max(0,slide-dt);hit=Math.max(0,hit-dt);inv=Math.max(0,inv-dt);shake=Math.max(0,shake-dt);flash=Math.max(0,flash-dt);
   for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=520*dt;p.l-=dt}parts=parts.filter(p=>p.l>0);
   for(const f of floats){f.y-=60*dt;f.a-=dt*1.1}floats=floats.filter(f=>f.a>0)
@@ -156,7 +155,7 @@ function race(host,opts){
   c.textAlign='center';c.textBaseline='middle';c.font=`800 ${Math.round(Math.min(W,H)*.09)}px "Readex Pro",sans-serif`;
   for(const f of floats){c.globalAlpha=Math.max(0,f.a);c.lineWidth=6;c.strokeStyle=INK;c.strokeText(f.txt,f.x,f.y);c.fillStyle='#ffd23f';c.fillText(f.txt,f.x,f.y)}c.globalAlpha=1;
   c.restore();
-  if(phase==='gate'){const gt=objs.find(o=>o.t==='gate');if(gt&&gt.z<ZM*.7){const v=c.createRadialGradient(W/2,H*.6,Math.min(W,H)*.35,W/2,H*.6,Math.max(W,H)*.75);v.addColorStop(0,'#0000');v.addColorStop(1,'#1c2a6b38');c.fillStyle=v;c.fillRect(0,0,W,H)}}
+  if(phase==='gate'){const gt=objs.find(o=>o.t==='gate');if(gt&&gt.z<ZM*.7){const sl=gt.slow&&!gt.go;const v=c.createRadialGradient(W/2,H*.6,Math.min(W,H)*.35,W/2,H*.6,Math.max(W,H)*.75);v.addColorStop(0,'#0000');v.addColorStop(1,sl?'#1c2a6b70':'#1c2a6b38');c.fillStyle=v;c.fillRect(0,0,W,H)}}
   if(flash>0){c.fillStyle=flashCol;c.globalAlpha=Math.min(1,flash*2.5);c.fillRect(0,0,W,H);c.globalAlpha=1}
  }
  function shadow(p){c.fillStyle='#9e50273a';c.beginPath();c.ellipse(p.x,p.y,p.half*.2,p.half*.035,0,0,7);c.fill()}
@@ -188,7 +187,7 @@ function race(host,opts){
   const p=proj(x,0),sz=Math.min(W*.31,H*.36),jy=jump>0?Math.sin(Math.PI*(1-jump/.72))*H*.2:0;
   c.fillStyle='#9e50274a';c.beginPath();c.ellipse(p.x,p.y-H*.02,sz*(.3-jy/H*.5),sz*.05,0,0,7);c.fill();
   if(inv>0&&!hit&&Math.floor(t*14)%2)return;
-  const n=phase==='done'&&hearts>0?'happy':hit?'hit'+Math.min(2,Math.floor((.6-hit)*5)):jump?'jump'+Math.min(4,Math.floor((.72-jump)*7)):slide?'slide'+Math.min(3,Math.floor((.75-slide)*5.4)):'run'+(Math.floor(t*(14+spd*.4))%16);
+  const n=phase==='done'&&hearts>0?'happy':hit?'hit'+Math.min(2,Math.floor((.6-hit)*5)):jump?'jump'+Math.min(4,Math.floor((.72-jump)*7)):slide?'slide'+Math.min(3,Math.floor((.75-slide)*5.4)):'run'+(Math.floor(anim)%16);
   sprite(n,p.x,p.y-H*.02-jy,sz,Math.max(-.2,Math.min(.2,lean*.35)))
  }
 
@@ -196,6 +195,7 @@ function race(host,opts){
  function act(a){if(paused||phase==='done')return;
   if(phase==='intro'){$('help').classList.add('off');phase='run';phaseT=0;nextSpawn=.4}
   if(a==='left'&&lane>-1){lane--;sound('move')}else if(a==='right'&&lane<1){lane++;sound('move')}
+  else if(a==='jump'&&phase==='gate'){const g=objs.find(o=>o.t==='gate');if(g&&g.slow&&!g.go){g.go=true;$('q').classList.remove('slow');sound('jump')}}
   else if(a==='jump'&&!jump&&!slide){jump=.72;sound('jump')}else if(a==='slide'&&!jump&&!slide){slide=.75;sound('move')}}
  let drag=null;
  stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,.mzr-pause'))return;drag={x:e.clientX,y:e.clientY,id:e.pointerId,done:false,t:performance.now()};stage.setPointerCapture?.(e.pointerId)});

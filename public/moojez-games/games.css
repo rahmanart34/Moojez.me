@@ -146,3 +146,8 @@ body:has(#gbody>.mz-game){overflow:hidden}
 .mzr-ic:active,.mzr-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 @media (prefers-reduced-motion:reduce){.mzr-q,.mzr-toast,.mzr-help{transition:opacity .15s linear;transform:none!important}.mzr-toast{transform:translate(-50%,0)!important}}
 .mzr [hidden]{display:none!important}
+
+.mzr-hint{position:absolute;left:50%;bottom:16px;transform:translate(-50%,8px);opacity:0;width:max-content;max-width:90%;padding:8px 14px;border-radius:14px;background:#2b3bff;color:#fff;border:2.5px solid #171a3a;font-weight:700;text-align:center;transition:opacity .2s ease-out,transform .2s cubic-bezier(.23,1,.32,1);pointer-events:none}.mzr-hint.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.mzr-hint{transform:translate(-50%,0)!important}}
+.mzr-toast{bottom:72px}
+.mzr-q .mzr-qh{display:none;font-style:normal;font-size:14px;color:#2b3bff;margin-top:4px}.mzr-q.slow .mzr-qh{display:block}
