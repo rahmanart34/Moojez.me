@@ -24,7 +24,7 @@ function race(host,opts){
   <canvas data-k="cv" aria-hidden="true"></canvas>
   <div class="mzr-q" data-k="q" role="status" aria-live="polite"></div>
   <div class="mzr-toast" data-k="toast" aria-live="assertive"></div>
-  <div class="mzr-help" data-k="help">اسحب يمين ويسار عشان تغيّر المسار<br>فوق للقفز، وتحت للتزحلق<br><b>لما تقرب البوابات يبطّئ كل شي. اختر الإجابة واسحب لفوق</b></div>
+  <div class="mzr-help" data-k="help" aria-hidden="true"><i>⟵</i><i>⟶</i></div>
   <div class="mzr-pause" data-k="pause" hidden><div><h2>وقفة</h2>
    <button class="mzr-btn pri" data-k="resume">كمّل</button>
    <button class="mzr-btn" data-k="snd"></button>
@@ -71,7 +71,7 @@ function race(host,opts){
   $('gems').textContent=gems;
  }
  function toast(html,kind,ms){const el=$('toast');el.innerHTML=html;el.className='mzr-toast on '+kind;clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='mzr-toast',ms)}
- function setQ(on){const el=$('q');if(on){el.innerHTML=`<small>سؤال ${qi+1} من ${questions.length}</small><div>${format(cur.q.q)}</div><em class="mzr-qh">خذ وقتك: اختر مسار الإجابة واسحب لفوق</em>`;el.classList.add('on')}else el.classList.remove('on')}
+ function setQ(on){const el=$('q');if(on){el.innerHTML=`<small>سؤال ${qi+1} من ${questions.length}</small><div>${format(cur.q.q)}</div>`;el.classList.add('on')}else el.classList.remove('on')}
 
  function spawnRun(){
   // obstacle in a random lane, gems in another
@@ -93,18 +93,18 @@ function race(host,opts){
  function resolveGate(){
   const l=Math.round(x);const j=1-l;const good=j===cur.ans;answered++;
   const P=proj(l,0);
-  if(good){correct++;coins+=10;sound('ok');burst(P.x,P.y-H*.25,GC[j],26);floats.push({x:P.x,y:P.y-H*.3,txt:'+10',a:1});flash=.35;flashCol='#3be8b066';toast('صح عليك! <b>+10</b>','ok',1100)}
-  else{sound('bad');hit=.6;inv=1.4;shake=rm?0:.35;flash=.45;flashCol='#ff5c7a55';toast(`الإجابة الصح: <b>${format(cur.q.o[cur.q.a])}</b>`,'bad',2600)}
+  if(good){correct++;coins+=10;sound('ok');burst(P.x,P.y-H*.25,GC[j],26);floats.push({x:P.x,y:P.y-H*.3,txt:'+10',a:1});flash=.35;flashCol='#3be8b066';}
+  else{sound('bad');hit=.6;inv=1.4;shake=rm?0:.35;flash=.45;flashCol='#ff5c7a55';toast(`<b>${format(cur.q.o[cur.q.a])}</b>`,'bad',2600)}
   onScore({index:qi,ok:good,choice:cur.ids[j],score:good?10:0,hearts,hp:0,coins});
   setQ(false);qi++;hud();
   if(qi>=questions.length){phase='done';phaseT=0}else{phase='run';phaseT=0;spawned=0;nextSpawn=.6}
  }
  function burst(px,py,col,n){if(rm)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*220;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s-120,l:.8,c:i%3?col:'#fff6bc',r:2+Math.random()*4})}}
- function crash(){if(inv>0||window.__raceGod)return;const lost=Math.min(3,gems);gems-=lost;hit=.6;inv=1.6;shake=rm?0:.3;flash=.35;flashCol='#ff5c7a44';sound('hit');toast(lost?`تعثّرت! طاح منك ${lost} تمر`:'تعثّرت! انتبه للعوائق','bad',1200);hud()}
+ function crash(){if(inv>0||window.__raceGod)return;const lost=Math.min(3,gems);gems-=lost;hit=.6;inv=1.6;shake=rm?0:.3;flash=.35;flashCol='#ff5c7a44';sound('hit');if(lost){const P=proj(x,0);floats.push({x:P.x,y:P.y-H*.3,txt:'-'+lost,a:1,bad:1})}hud()}
 
  function update(dt){
   t+=dt;phaseT+=dt;
-  if(phase==='intro'&&phaseT>3.2){$('help').classList.add('off');phase='run';phaseT=0;nextSpawn=.4}
+  if(phase==='intro'&&phaseT>2.2){$('help').classList.add('off');phase='run';phaseT=0;nextSpawn=.4}
   const gt0=phase==='gate'&&objs.find(o=>o.t==='gate');if(gt0&&!gt0.go&&gt0.z<19&&!gt0.slow){gt0.slow=true;$('q').classList.add('slow');objs=objs.filter(o=>o.t==='gate')}
   target=phase==='gate'?(gt0&&gt0.go?26:gt0&&gt0.slow?.7:6.5):phase==='done'?0:phase==='intro'?14:22+qi*.8;
   spd+=(target-spd)*(1-Math.exp(-(phase==='gate'?3:1.6)*dt));
@@ -153,18 +153,19 @@ function race(host,opts){
   drawRunner();
   for(const p of parts){c.globalAlpha=Math.min(1,p.l*1.6);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}c.globalAlpha=1;
   c.textAlign='center';c.textBaseline='middle';c.font=`800 ${Math.round(Math.min(W,H)*.09)}px "Readex Pro",sans-serif`;
-  for(const f of floats){c.globalAlpha=Math.max(0,f.a);c.lineWidth=6;c.strokeStyle=INK;c.strokeText(f.txt,f.x,f.y);c.fillStyle='#ffd23f';c.fillText(f.txt,f.x,f.y)}c.globalAlpha=1;
+  for(const f of floats){c.globalAlpha=Math.max(0,f.a);c.lineWidth=6;c.strokeStyle=INK;c.strokeText(f.txt,f.x,f.y);c.fillStyle=f.bad?'#ff7a8e':'#ffd23f';c.fillText(f.txt,f.x,f.y)}c.globalAlpha=1;
   c.restore();
   if(phase==='gate'){const gt=objs.find(o=>o.t==='gate');if(gt&&gt.z<ZM*.7){const sl=gt.slow&&!gt.go;const v=c.createRadialGradient(W/2,H*.6,Math.min(W,H)*.35,W/2,H*.6,Math.max(W,H)*.75);v.addColorStop(0,'#0000');v.addColorStop(1,sl?'#1c2a6b70':'#1c2a6b38');c.fillStyle=v;c.fillRect(0,0,W,H)}}
   if(flash>0){c.fillStyle=flashCol;c.globalAlpha=Math.min(1,flash*2.5);c.fillRect(0,0,W,H);c.globalAlpha=1}
  }
  function shadow(p){c.fillStyle='#9e50273a';c.beginPath();c.ellipse(p.x,p.y,p.half*.2,p.half*.035,0,0,7);c.fill()}
  function rr(x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
- function fit(txt,maxW,size,lines){
-  for(let f=size;f>=8;f-=1){c.font=`700 ${f}px "Readex Pro",sans-serif`;const words=txt.split(' ');const out=[];let line='';
-   for(const w of words){const tr=line?line+' '+w:w;if(c.measureText(tr).width<=maxW)line=tr;else{if(line)out.push(line);line=w}}if(line)out.push(line);
-   if(out.length<=lines&&out.every(l=>c.measureText(l).width<=maxW))return{f,lines:out}}
-  return{f:8,lines:[txt]}}
+ function fit(txt,maxW,maxH,size){
+  const lines0=w=>{const out=[];let line='';for(const word of txt.split(' ')){let wd=word;
+    while(c.measureText(wd).width>maxW&&wd.length>1){let k=wd.length-1;while(k>1&&c.measureText(wd.slice(0,k)).width>maxW)k--;if(line){out.push(line);line=''}out.push(wd.slice(0,k));wd=wd.slice(k)}
+    const tr=line?line+' '+wd:wd;if(c.measureText(tr).width<=maxW)line=tr;else{if(line)out.push(line);line=wd}}if(line)out.push(line);return out};
+  for(let f=size;f>=7;f-=1){c.font=`700 ${f}px "Readex Pro",sans-serif`;const out=lines0();if(out.length*f*1.15<=maxH)return{f,lines:out}}
+  c.font='700 7px "Readex Pro",sans-serif';const out=lines0(),n=Math.max(1,Math.floor(maxH/(7*1.15)));if(out.length>n){out.length=n;out[n-1]=out[n-1].replace(/.$/,'…')}return{f:7,lines:out}}
  function drawGates(o,fade){
   const lw=Math.max(1.5,4*proj(0,o.z).k);
   [1,0,-1].forEach((l,j)=>{
@@ -177,9 +178,11 @@ function race(host,opts){
    rr(x0,sy,gw,sh*.24,[gw*.08,gw*.08,0,0]);c.fillStyle=GC[j];c.fill();c.stroke();
    c.fillStyle=INK;c.textAlign='center';c.textBaseline='middle';c.direction='rtl';
    c.font=`800 ${Math.max(7,sh*.17)}px "Readex Pro",sans-serif`;c.fillText(KEYS[j],p.x,sy+sh*.125);
-   const ft=fit(cur?cur.txt[j]:'',gw*.9,Math.max(8,Math.min(34,sh*.32)),3);c.font=`700 ${ft.f}px "Readex Pro",sans-serif`;
-   const cy=sy+sh*.24+(sh*.76)/2;ft.lines.forEach((ln,i)=>c.fillText(ln,p.x,cy+(i-(ft.lines.length-1)/2)*ft.f*1.12));
+   const bodyH=sh*.76,ft=fit(cur?cur.txt[j]:'',gw*.86,bodyH*.86,Math.max(8,Math.min(34,sh*.3)));c.font=`700 ${ft.f}px "Readex Pro",sans-serif`;
+   c.save();rr(x0+lw,sy+sh*.24,gw-lw*2,bodyH-lw,gw*.06);c.clip();
+   const cy=sy+sh*.24+bodyH/2;ft.lines.forEach((ln,i)=>c.fillText(ln,p.x,cy+(i-(ft.lines.length-1)/2)*ft.f*1.15));c.restore();
    // selection glow on the lane the runner is heading to
+   if(l===lane&&o.slow&&!o.go){const b=Math.sin(t*6)*sh*.06,ax=p.x,ay=sy-sh*.22+b,aw=gw*.16;c.lineWidth=lw*1.6;c.strokeStyle=INK;c.fillStyle='#fff';c.beginPath();c.moveTo(ax-aw,ay+aw*.6);c.lineTo(ax,ay-aw*.4);c.lineTo(ax+aw,ay+aw*.6);c.lineTo(ax+aw*.55,ay+aw*.95);c.lineTo(ax,ay+aw*.35);c.lineTo(ax-aw*.55,ay+aw*.95);c.closePath();c.fill();c.stroke()}
    if(l===lane&&o.z<ZM*.8){c.strokeStyle='#fff';c.lineWidth=lw*1.2;rr(x0-lw*2,sy-lw*2,gw+lw*4,sh+lw*4,gw*.1);c.stroke()}
    c.globalAlpha=1})
  }

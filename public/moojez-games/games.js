@@ -3,7 +3,7 @@
 'use strict';
 const base=new URL('art/',document.currentScript.src),paths=x=>new URL(x+'.webp',base).href;
 const titles={r:'سباق الواحة',b:'البالونات',t:'صح أو غلط',k:'الحارس',K:'الزعيم'};
-const help={r:'اجري واجمع التمر، وتفادى الصناديق والحواجز والجدران. لما تقرب البوابات، اسحب لمسار الإجابة الصح وادخلها.',b:'اقرا السؤال وافقع البالون اللي عليه الإجابة الصح.',t:'الإجابة اللي قدامك صح ولا غلط؟ اسحب البطاقة يمين للصح ويسار للغلط، أو اضغط الأزرار.',k:'كل إجابة صح تنقّص طاقة الحارس. الغلط ما يطلعك من المرحلة.',K:'الزعيم له جولتين. جاوب صح لين تخلص طاقته. الغلط ما يطلعك من المرحلة.'};
+const help={r:'اجري، وادخل بوابة الإجابة الصح.',b:'افقع بالون الإجابة الصح.',t:'صح؟ اسحب يمين. غلط؟ اسحب يسار.',k:'جاوب صح عشان تضرب الحارس.',K:'جاوب صح لين تهزم الزعيم.'};
 const colors=['#ffd23f','#5cc8ff','#ff7ab3','#3be8b0'];
 const keys=['أ','ب','ج','د'];
 const range=n=>Array.from({length:n},(_,j)=>j);
@@ -144,11 +144,11 @@ function mount(host,opts){
  }
  function balloons(){
   $('field').innerHTML=`<div class="mz-clouds"></div><div class="mz-balloons ${q.o.some(v=>String(v).length>11)?'long':''}">${ids.map((idx,j)=>`<button class="mz-orb" data-opt="${j}" style="--d:${-j*.84}s;--fill:${colors[j]}">${sprite('balloon'+j)}<span dir="auto">${format(q.o[idx])}</span><b>${keys[j]}</b></button>`).join('')}</div>`;
-  $('controls').innerHTML='اضغط على بالون الإجابة الصح'
+  $('controls').innerHTML=''
  }
  function cards(){
-  $('field').innerHTML=`<div class="mz-paper" data-el="paper"><div>${sprite('think')}</div><small>الإجابة المقترحة</small><strong dir="auto">${format(q.o[view])}</strong></div>`;
-  $('controls').innerHTML=`<button data-opt="0" style="--fill:#3be8b0">${ico('yes')}صح</button><button data-opt="1" style="--fill:#ff7ab3">${ico('no')}غلط</button><small>اسحب يمين للصح أو يسار للغلط</small>`;
+  $('field').innerHTML=`<div class="mz-paper" data-el="paper"><div>${sprite('think')}</div><strong dir="auto">${format(q.o[view])}</strong></div>`;
+  $('controls').innerHTML=`<button data-opt="0" style="--fill:#3be8b0">${ico('yes')}صح</button><button data-opt="1" style="--fill:#ff7ab3">${ico('no')}غلط</button>`;
   swipe($('paper'))
  }
  function duel(){
