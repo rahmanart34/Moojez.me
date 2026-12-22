@@ -12,7 +12,7 @@ function init(env) {
     env.DB.prepare("CREATE TABLE IF NOT EXISTS ses (id TEXT PRIMARY KEY, v TEXT NOT NULL, day TEXT NOT NULL, start INTEGER NOT NULL, last INTEGER NOT NULL, secs INTEGER NOT NULL DEFAULT 0)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS ses_day ON ses (day)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS ses_v ON ses (v)"),
-  ]).catch((e) => { ready = null; throw e; });
+  ]).then(() => env.DB.prepare("ALTER TABLE players ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0").run().catch(() => null)).catch((e) => { ready = null; throw e; });
   return ready;
 }
 
@@ -41,13 +41,13 @@ async function api(request, env, url) {
   if (p === "/api/ping") return J({ ok: true });
 
   if (p === "/api/board" && m === "GET") {
-    const top = await env.DB.prepare("SELECT name, coins, token FROM players ORDER BY coins DESC, updated ASC LIMIT 50").all();
+    const top = await env.DB.prepare("SELECT name, coins, token FROM players WHERE hidden = 0 ORDER BY coins DESC, updated ASC LIMIT 50").all();
     const tok = clip(url.searchParams.get("token"), 40);
     const rows = top.results.map((r, i) => ({ rank: i + 1, name: r.name, coins: r.coins, me: !!tok && r.token === tok }));
     if (tok && !rows.some((r) => r.me)) {
       const me = await byToken(env, tok);
       if (me) {
-        const ahead = await env.DB.prepare("SELECT COUNT(*) AS n FROM players WHERE coins > ? OR (coins = ? AND updated < ?)").bind(me.coins, me.coins, me.updated).first();
+        const ahead = await env.DB.prepare("SELECT COUNT(*) AS n FROM players WHERE hidden = 0 AND (coins > ? OR (coins = ? AND updated < ?))").bind(me.coins, me.coins, me.updated).first();
         rows.push({ rank: ahead.n + 1, name: me.name, coins: me.coins, me: true });
       }
     }
@@ -58,7 +58,7 @@ async function api(request, env, url) {
     const code = request.headers.get("x-admin-code") || "";
     if (!env.ADMIN_CODE) return J({ error: "no_admin" }, 503);
     if (!same(code, env.ADMIN_CODE)) { await new Promise((r) => setTimeout(r, 800)); return J({ error: "denied" }, 403); }
-    const all = await env.DB.prepare("SELECT id, name, phone, coins, created, updated FROM players ORDER BY coins DESC, updated ASC").all();
+    const all = await env.DB.prepare("SELECT id, name, phone, coins, created, updated, hidden FROM players ORDER BY coins DESC, updated ASC").all();
     return J({ ok: true, players: all.results });
   }
 
@@ -94,6 +94,17 @@ async function api(request, env, url) {
   if (!(request.headers.get("content-type") || "").includes("application/json")) return J({ error: "bad_type" }, 415);
   let b; try { b = await request.json(); } catch { return J({ error: "bad_json" }, 400); }
   if (!b || typeof b !== "object") return J({ error: "bad_json" }, 400);
+
+  // الإدارة: إخفاء لاعب من لوحة الترتيب أو إظهاره (حسابه ونقاطه تبقى)
+  if (p === "/api/admin/hide") {
+    const code = request.headers.get("x-admin-code") || "";
+    if (!env.ADMIN_CODE) return J({ error: "no_admin" }, 503);
+    if (!same(code, env.ADMIN_CODE)) { await new Promise((r) => setTimeout(r, 800)); return J({ error: "denied" }, 403); }
+    const id = Math.floor(Number(b.id));
+    if (!(id > 0)) return J({ error: "bad" }, 400);
+    await env.DB.prepare("UPDATE players SET hidden = ? WHERE id = ?").bind(b.hidden ? 1 : 0, id).run();
+    return J({ ok: true, id, hidden: b.hidden ? 1 : 0 });
+  }
 
   // عدّاد مجهول: ما نحفظ أي بيانات شخصية، بس رقم عشوائي للجهاز وأسماء الأحداث
   if (p === "/api/ev") {

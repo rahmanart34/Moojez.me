@@ -65,7 +65,7 @@ function race(host,opts){
  let t=0,dist=0,spd=0,target=22,phase='intro',phaseT=0,qi=0,objs=[],parts=[],floats=[];
  let lane=0,x=0,jump=0,slide=0,hit=0,inv=0,lean=0,shake=0,flash=0,flashCol='';
  let hearts=3,correct=0,answered=0,gems=0,coins=0,cur=null,dead=false,paused=false,raf=0,prev=0,ended=false,nextSpawn=0,lastLane=0,spawned=0;
- const runLen=i=>i===0?5.5:7;
+ const runLen=i=>i===0?8:11;
 
  function hud(){
   $('prog').textContent=`${Math.min(qi+1,questions.length)} / ${questions.length}`;
@@ -81,6 +81,7 @@ function race(host,opts){
   const ty=types[Math.floor(Math.random()*types.length)];
   let l=Math.floor(Math.random()*3)-1;if(l===lastLane&&Math.random()<.5)l=((l+2)%3)-1;lastLane=l;
   objs.push({t:ty,lane:l,z:ZM,len:ty==='wall'?1.2:0});
+  if(spawned>=3&&Math.random()<.35){const l2=[-1,0,1].filter(v=>v!==l)[Math.floor(Math.random()*2)],t2=['crate','rail'][Math.floor(Math.random()*2)];objs.push({t:t2,lane:l2,z:ZM+.4,len:0})}
   if(Math.random()<.75){let g=((l+1+1+Math.floor(Math.random()*2))%3)-1;for(let j=0;j<4;j++)objs.push({t:'gem',lane:g,z:ZM+1.8+j*2.2})}
   spawned++
  }
@@ -109,7 +110,7 @@ function race(host,opts){
   target=phase==='gate'?6.5:phase==='done'?0:phase==='intro'?14:22+qi*.8;
   spd+=(target-spd)*(1-Math.exp(-(phase==='gate'?2.2:1.6)*dt));
   const dz=spd*dt;dist+=dz;
-  if(phase==='run'){nextSpawn-=dt;if(phaseT<runLen(qi)-1.2&&nextSpawn<=0){spawnRun();nextSpawn=Math.max(.75,1.25-qi*.05)+Math.random()*.35}
+  if(phase==='run'){nextSpawn-=dt;if(phaseT<runLen(qi)-1.4&&nextSpawn<=0){spawnRun();nextSpawn=Math.max(.6,.95-qi*.04)+Math.random()*.3}
    if(phaseT>=runLen(qi)&&!objs.some(o=>o.t!=='gem'&&o.z>ZM*.45))startQuestion()}
   if(phase==='done'&&phaseT>1.4&&!ended){ended=true;finish()}
   // move objects + collisions

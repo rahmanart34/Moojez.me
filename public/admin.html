@@ -38,7 +38,7 @@ h2{font-size:19px;margin:28px 0 10px}
 .bar small{color:var(--mute);font-weight:500}
 .empty{color:var(--mute);font-size:14px}
 .tabs{display:flex;gap:8px;margin:6px 0 4px}.tabs button[aria-pressed=false]{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-.note{color:var(--mute);font-size:13.5px;margin:8px 0}</style>
+.note{color:var(--mute);font-size:13.5px;margin:8px 0}.hidebtn{font:inherit;font-size:13px;padding:4px 10px;border-radius:10px;border:2px solid #171a3a;background:#fff;cursor:pointer}.hidebtn.on{background:#ffe08a}</style>
 </head>
 <body>
 <main>
@@ -52,7 +52,7 @@ h2{font-size:19px;margin:28px 0 10px}
   <section id="secP" hidden><h2>المسجّلين</h2>
   <div class="stats"><div><b id="cnt">0</b>طالب مسجّل</div><div><b id="today">0</b>سجّلوا اليوم</div><div><b id="sum">0</b>مجموع الكوينز</div></div>
   <div class="tools"><input id="q" placeholder="ابحث بالاسم أو الرقم"><button class="ghost" id="csv" type="button">تحميل Excel (CSV)</button></div>
-  <div class="wrap"><table><thead><tr><th>#</th><th>الاسم</th><th>الجوال</th><th>الكوينز</th><th>تاريخ التسجيل</th><th>آخر نشاط</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="wrap"><table><thead><tr><th>#</th><th>الاسم</th><th>الجوال</th><th>الكوينز</th><th>تاريخ التسجيل</th><th>آخر نشاط</th><th>لوحة الترتيب</th></tr></thead><tbody id="rows"></tbody></table></div>
 </section>
 </div>
 </main>
@@ -60,7 +60,10 @@ h2{font-size:19px;margin:28px 0 10px}
 const $=id=>document.getElementById(id);let P=[];
 const dt=t=>new Date(t).toLocaleString('ar-SA-u-nu-latn',{dateStyle:'medium',timeStyle:'short'});
 function draw(){const q=$('q').value.trim();const L=q?P.filter(p=>p.name.includes(q)||p.phone.includes(q)):P;const tb=$('rows');tb.textContent='';
-  L.forEach((p,i)=>{const tr=document.createElement('tr');[[i+1,'n'],[p.name],[p.phone,'n','ltr'],[p.coins,'n'],[dt(p.created)],[dt(p.updated)]].forEach(([v,c,d])=>{const td=document.createElement('td');td.textContent=v;if(c)td.className=c;if(d)td.dir=d;tr.append(td)});tb.append(tr)})}
+  L.forEach((p,i)=>{const tr=document.createElement('tr');[[i+1,'n'],[p.name],[p.phone,'n','ltr'],[p.coins,'n'],[dt(p.created)],[dt(p.updated)]].forEach(([v,c,d])=>{const td=document.createElement('td');td.textContent=v;if(c)td.className=c;if(d)td.dir=d;tr.append(td)});
+    const td=document.createElement('td'),b=document.createElement('button');b.type='button';b.className='hidebtn'+(p.hidden?' on':'');b.textContent=p.hidden?'مخفي · أظهره':'إخفاء';
+    b.onclick=async()=>{b.disabled=true;try{const r=await fetch('/api/admin/hide',{method:'POST',headers:{'content-type':'application/json','x-admin-code':$('code').value},body:JSON.stringify({id:p.id,hidden:!p.hidden})});if(!r.ok)throw 0;p.hidden=p.hidden?0:1;draw()}catch(e){b.disabled=false;alert('ما قدرت أغيّرها، جرّب مرة ثانية.')}};
+    td.append(b);tr.append(td);if(p.hidden)tr.style.opacity='.55';tb.append(tr)})}
 async function load(code){const r=await fetch('/api/admin',{headers:{'x-admin-code':code},cache:'no-store'});const j=await r.json().catch(()=>({}));
   if(!r.ok){throw new Error(j.error==='denied'?'الكود غلط.':j.error==='no_admin'?'ما انضاف كود الإدارة (ADMIN_CODE) في Cloudflare للحين.':'ما قدرت أوصل للسيرفر.')}return j.players}
 $('f').onsubmit=async e=>{e.preventDefault();$('err').textContent='';
